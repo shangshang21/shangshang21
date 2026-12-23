@@ -1,14 +1,14 @@
 <img src="media/ink.jpg" width="100%" alt="SHANGSHANG · 独立开发者，山水与三维网格">
 
-我是尚尚，独立开发者。我和 AI 一起写模拟器、做硬件、搭三维场景，也做短片。这里挑了几件作品，把过程、数据和能动手试的部分一起留下。
+我是尚尚，独立开发者。我和 AI 一起做实验，从一块屏幕的背光固件，到两个智能体的对局，再到风吹过圆柱时留下的涡旋。
 
 [流体模拟](https://shangshang21.github.io/shangshang21/)　／　[多智能体](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)　／　[硬件与固件](https://github.com/shangshang21/microglow-miniled)　／　[数据系统](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md)　／　[三维制作](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)　／　[影像](https://github.com/shangshang21/ai-video-ad-case-study)
 
-## 01　涡街 · 风吹过圆柱，为什么会有节拍？
+[![01 涡街 · 用朱红与青碧色的刻线呈现圆柱尾流。点击进入交互观察台](notes/wake/images/cover.jpg)](https://shangshang21.github.io/shangshang21/)
 
-[![圆柱尾流的涡旋交替脱落，下方曲线同步显示探针处的横向流速。点击进入交互观察台](notes/wake/images/wake.gif)](https://shangshang21.github.io/shangshang21/)
+### 风速恒定，为什么尾流会有节拍？
 
-来流始终匀速。只改变流体的黏度，同样的一次微小扰动，在一组里逐渐消退，在另一组里却长成了有节奏的涡街。用 C++ 算出流场，再用 Python 从探针记录中量出周期。
+我用 C++ 模拟了风吹过圆柱的过程。只改变黏度，轻推一下尾流，一组慢慢恢复平静，另一组却开始有节奏地左右摆动。封面上交替出现的青红色弧线，取自模拟中的同一帧。
 
 [进入交互观察台](https://shangshang21.github.io/shangshang21/)　·　[四组实验与误差分析](https://github.com/shangshang21/shangshang21/tree/main/notes/wake)　·　[求解器源码](https://github.com/shangshang21/shangshang21/blob/main/notes/wake/wake.cpp)
 
