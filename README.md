@@ -1,50 +1,41 @@
-# 尚尚的作品台
+<img src="media/ink.jpg" width="100%" alt="SHANGSHANG · 独立开发者，山水与三维网格">
 
-我是尚尚，独立开发者。我喜欢把一个具体的问题做成能亲手试的东西，也会把试错的过程写下来。
+我是尚尚。我和 AI 一起做软硬件实验、开发工具，也做三维场景和短片。我负责选题、实验设计和验收。下面这场对局里，我只改了一个动作。
 
-网页上的按钮为什么会弹得刚刚好？一块明明能分区背光的屏幕，为什么显示不出黑夜？这里有我找到的几种答案。
+[多智能体](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)　／　[硬件与固件](https://github.com/shangshang21/microglow-miniled)　／　[数据系统](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md)　／　[三维制作](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)　／　[影像](https://github.com/shangshang21/ai-video-ad-case-study)
 
-## 可以直接打开的作品
+## 01　双机擂台 · 如果提前一回合开火呢？
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://shangshang21.github.io/motion-field-guide/"><img alt="动效图鉴的城市街区" width="100%" src="https://raw.githubusercontent.com/shangshang21/motion-field-guide/main/docs/images/shot-c3-city.jpg"></a>
-<br><br>
-<b>动效图鉴</b><br>
-按一次，再调慢一点。把说不清的回弹和转场，变成能叫出名字的动效。<br><br>
-<a href="https://shangshang21.github.io/motion-field-guide/">试试动效</a> · <a href="https://github.com/shangshang21/motion-field-guide">看实现</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://shangshang21.github.io/black-box/v2/"><img alt="Black Box 的侦探调查界面" width="100%" src="https://raw.githubusercontent.com/shangshang21/black-box/main/docs/shots/v2/entry-luna.jpg"></a>
-<br><br>
-<b>Black Box</b><br>
-一场藏在网页里的侦探游戏。沿着成员档案往下查，找出那个没有名字的人。<br><br>
-<a href="https://shangshang21.github.io/black-box/v2/">进入调查</a> · <a href="https://github.com/shangshang21/black-box">看实现</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://shangshang21.github.io/leave-a-light-on/"><img alt="雨夜里亮着灯的窗和窗边的小猫" width="100%" src="https://raw.githubusercontent.com/shangshang21/leave-a-light-on/main/film/poster.png"></a>
-<br><br>
-<b>把夜晚留一盏灯</b><br>
-40 秒的代码动画。镜头从雨夜的街道走到窗边，桌上有两杯热茶。<br><br>
-<a href="https://shangshang21.github.io/leave-a-light-on/">看短片</a> · <a href="https://github.com/shangshang21/leave-a-light-on">看实现</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://shangshang21.github.io/feng-ye-wen-rou/"><img alt="风也温柔系列中的纸艺定格画面" width="100%" src="https://raw.githubusercontent.com/shangshang21/feng-ye-wen-rou/main/wife-genius/covers/gamma.jpg"></a>
-<br><br>
-<b>风也温柔</b><br>
-同一个题目，三种画法。打开声音，听听代码画出来的画面配上了什么音乐。<br><br>
-<a href="https://shangshang21.github.io/feng-ye-wen-rou/">选一部看</a> · <a href="https://github.com/shangshang21/feng-ye-wen-rou">看实现</a>
-</td>
-</tr>
-</table>
+两个 AI 通过各自的 MCP 接口，在同一张地图上行动。双方先锁定动作，裁判收到两份指令后，先处理移动，再同时结算射击。谁的网络更快，都拿不到先手。
 
-## 工具与实作记录
+下面是一次 20 回合实战的最后两步。固定其余动作，把 B 第 19 回合的等待改成向右射击，结局就从 **A 获胜变成了平局**。
 
-| 项目 | 从哪里看起 |
-| --- | --- |
-| [微光 · Mini LED](https://github.com/shangshang21/microglow-miniled) | 一块 400 元的便携屏如何找回分区背光。记录排查过程、修复方法，以及仍然无效的开关。 |
-| [热点工坊 · Hotdesk](https://github.com/shangshang21/hotdesk) | 把图文和短视频的制作流程拆开，做成一套本地工作台，提供仪表盘、命令行和 MCP 接口。 |
-| [NOCTELLE · Wear the Night](https://github.com/shangshang21/ai-video-ad-case-study) | 从第一张分镜到 36 秒的口红广告。可以先看成片，再对比两版剪辑，回看每次修改的理由。 |
+[![第 19 回合的局部地图，B 等待或向右射击的两种结局](media/turn19.svg)](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)
+
+[实验设计与结论](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)　·　[20 回合数据](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/rounds.csv)　·　[Python 复演脚本](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/replay.py)
+
+## 02　微光 · 让一块 Mini LED 屏重新显示黑夜
+
+一台 400 元的便携屏，明明能做分区背光，显示黑色时却泛紫。我拆机核对面板和驱动板，沿着信号链找到了缺失的初始化步骤，给这块板的固件补上了 **72 字节**的初始化代码。
+
+断电冷启动后，分区背光依然有效。Windows 控制面板能读到开关状态变化，但肉眼看不到对应变化，所以公开版停用了这个开关。
+
+[实拍与排查记录](https://github.com/shangshang21/microglow-miniled)　·　[固件技术说明](https://github.com/shangshang21/microglow-miniled/blob/main/docs/技术说明.md)　·　[Windows 控制面板](https://github.com/shangshang21/microglow-miniled/tree/main/apps)
+
+## 03　工具与数据 · 一次操作应该算几次？
+
+**[Echo · 学习调度与数据一致性](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md)**　网络中断后，同一条评分可能被提交两次。服务端先按事件编号去重，再推进复习计划。展示、重试和统计都围绕真实保存的记录来设计。
+
+**[Hotdesk · 本地内容工作台](https://github.com/shangshang21/hotdesk)**　把素材整理、语音分离、转写、配音和混音串成制作流程。操作者可以在双语对照表里改一句台词，也可以让 AI 通过 [MCP 接口](https://github.com/shangshang21/hotdesk/blob/main/src/mcp.mjs) 调用工具。
+
+## 04　三维与影像 · 从针脚到镜头
+
+[![拼布月夜中同一栋房子在两轮制作中的同机位对照](media/iterations.jpg)](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)
+
+**[拼布月夜](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)**　左列是程序搭的屋子，右列是换用 Blender 建模、烘焙灯光后的同机位画面。墙上每块毛毡石边缘都有立体针脚，最终场景用 Three.js 实时渲染。
+
+**[NOCTELLE · Wear the Night](https://github.com/shangshang21/ai-video-ad-case-study)**　虚构品牌的 36 秒广告，13 个镜头，6 版剪辑。我负责定方向、选镜头与验收。Claude 参与分镜和制作，Codex 做了[另两版剪辑](https://github.com/shangshang21/ai-video-ad-case-study/tree/main/codex)。同一批素材，换个切点，节奏就变了。
+
+---
+
+**可直接体验**　[动效图鉴 · 43 个实验](https://shangshang21.github.io/motion-field-guide/)　／　[Black Box · 互动推理](https://shangshang21.github.io/black-box/v2/)　／　[把夜晚留一盏灯 · 代码动画](https://shangshang21.github.io/leave-a-light-on/)　／　[风也温柔 · 短片集](https://shangshang21.github.io/feng-ye-wen-rou/)
