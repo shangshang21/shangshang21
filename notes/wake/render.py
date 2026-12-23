@@ -212,7 +212,13 @@ def encode(raw):
 
 
 template = Path(__file__).with_name("viewer.html").read_text(encoding="utf8")
-q = np.rint(np.clip(np.concatenate([a, b]), -3, 3) * (127 / 3) + 127).astype("uint8")
+# 1017 levels in [-3, 3]. Row-wise first differences improve compression.
+quantized = np.rint(np.clip(np.concatenate([a, b]), -3, 3) * (508 / 3) + 508).astype(
+    "int16"
+)
+q = np.diff(quantized, axis=-1, prepend=np.zeros_like(quantized[:, :, :1])).astype(
+    "<i2"
+)
 ramp = lut[np.rint(np.linspace(0, 6000, 255)).astype(int)]
 (DEST / "wake.html").write_text(
     template.replace("COLOR_BYTES", encode(ramp.tobytes())).replace(

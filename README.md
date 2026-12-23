@@ -8,7 +8,7 @@
 
 ### 风速恒定，为什么尾流会有节拍？
 
-我用 C++ 模拟了风吹过圆柱的过程。只改变黏度，轻推一下尾流，一组慢慢恢复平静，另一组却开始有节奏地左右摆动。封面上交替出现的青红色弧线，取自模拟中的同一帧。
+我用 C++ 模拟了风吹过圆柱的过程。只改变黏度，轻推一下尾流，一组慢慢恢复平静，另一组却开始有节奏地左右摆动。青红色的刻线取自同一帧模拟。点开封面，在「对照」里拖动分界线，看两种尾流如何分岔。
 
 [进入交互观察台](https://shangshang21.github.io/shangshang21/)　·　[四组实验与误差分析](https://github.com/shangshang21/shangshang21/tree/main/notes/wake)　·　[求解器源码](https://github.com/shangshang21/shangshang21/blob/main/notes/wake/wake.cpp)
 

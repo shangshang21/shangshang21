@@ -1,85 +1,1325 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>涡街 · 圆柱尾流观察台</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f6f3e9;color:#142e3a;font:16px/1.55 system-ui,sans-serif}
-main{max-width:1160px;margin:4vh auto;padding:0 4vw}
-header,footer,nav,.bar,.read{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-h1{font:italic clamp(36px,6vw,72px)/1.12 Georgia,serif;margin:.18em 0 .27em}
-small,output,button{font:14px/1.5 Menlo,monospace}
-small{letter-spacing:.06em;color:#446568}
-button{background:transparent;color:inherit;padding:9px 17px;border:1px solid #142e3a;cursor:pointer}
-button[aria-pressed=true],button:hover{background:#142e3a;color:#f6f3e9}
-figure{margin:1em 0;border-block:1px solid #93a5a5}
-canvas{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
-figcaption{font-size:13px;padding:9px 0;color:#37565a}
-input{flex:1;accent-color:#b9381b;min-width:100px}
-footer{margin:24px 0 12px;padding-top:18px;border-top:1px solid #93a5a5}
-p{font-size:14px;margin:8px 0}
-#scale{display:inline-block;width:114px;background:linear-gradient(90deg,#081d35,#157385,#f6f3e9,#e8552e,#601830);height:10px}
-@media(max-width:600px){main{margin:16px auto}button{padding:8px 12px}output,small{font-size:12px}header{margin-bottom:18px}.read{gap:8px}#scale{width:70px}}
-</style>
-<main>
-<small>SHANGSHANG　/　FLOW STUDIES　01</small>
-<header><h1>Vortex street</h1><nav aria-label="雷诺数">
-<button id="low" aria-pressed="false">Re 20</button><button id="high" aria-pressed="true">Re 100</button></nav></header>
-<div class="read"><strong>圆柱尾流观察台</strong><small>ωD/U　−3　<span id="scale"></span>　+3</small></div>
-<figure><canvas width="1152" height="432" aria-label="从左向右的圆柱绕流，蓝色与红色表示相反旋向"></canvas>
-<figcaption class="read"><span>点按流场移动探针</span><output id="probe">正在加载数据…</output></figcaption></figure>
-<div class="bar"><button id="play">暂停</button><input type="range" min="0" max="95" value="0" aria-label="时间帧"><output id="stamp"></output></div>
-<footer><strong id="note"></strong><small>2D　/　D2Q9　/　24 CELLS PER D</small></footer>
-<p>试试先暂停，拖到一个涡旋中心，再切换雷诺数。两组画面共用时间轴和色标，读数取最近格点，圆柱内部不取值。</p>
-<p>每组包含模拟末段的 96 帧，时间从 132.125 到 144，播完回到起点。颜色在 ±3 处饱和。回放已计算的数据，离线可用。</p>
-</main>
-<script>
-const el=s=>document.querySelector(s), canvas=el('canvas'), g=canvas.getContext('2d');
-const buffer=document.createElement('canvas');
-buffer.width=384;buffer.height=144;
-const ctx=buffer.getContext('2d'), image=ctx.createImageData(384,144);
-const scale=Uint8Array.from(atob('COLOR_BYTES'),c=>c.charCodeAt(0));
-const slider=el('input'), play=el('#play'), low=el('#low'), high=el('#high');
-let data,mode=1,x=144,y=71,k=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function draw(){
- if(!data)return;
- const base=(mode*96+k)*384*144;
- for(let i=0;i<384*144;i++){
-   const j=data[base+i]*3;
-   image.data[4*i]=scale[j];image.data[4*i+1]=scale[j+1];image.data[4*i+2]=scale[j+2];image.data[4*i+3]=255;
- }
- ctx.putImageData(image,0,0);g.drawImage(buffer,0,0,1152,432);
- function disk(i,j,r,color,stroke){
-   g.beginPath();g.arc(i*3+1.5,j*3+1.5,r,0,Math.PI*2);
-   g.fillStyle=color;g.fill();g.strokeStyle=stroke;g.lineWidth=2;g.stroke();
- }
- disk(48,71,36,'#142e3a','#fff');disk(x,y,7,'#fff','#142e3a');
- const q=data[base+y*384+x];
- const v=(x-48)**2+(71-y)**2<=144?'固体':q===254?'≥ +3':q===0?'≤ −3':((q-127)*3/127).toFixed(2);
- el('#probe').textContent='x/D '+((x-48)/24).toFixed(2)+'   y/D '+((71-y)/24).toFixed(2)+'   ωD/U '+v;
- el('#stamp').textContent='tU/D '+(132.125+k/8).toFixed(3);slider.value=k;
-}
-function select(m){
- mode=m;low.setAttribute('aria-pressed',m===0);high.setAttribute('aria-pressed',m===1);
- el('#note').textContent=m?'Re 100　涡旋交替脱落':'Re 20　尾流接近对称';draw();
-}
-function run(v){playing=v;play.textContent=v?'暂停':'播放'}
-low.onclick=()=>select(0);high.onclick=()=>select(1);play.onclick=()=>run(!playing);
-slider.oninput=()=>{run(false);k=Number(slider.value);draw()};
-canvas.onpointerdown=e=>{
- const rect=canvas.getBoundingClientRect();
- x=Math.max(0,Math.min(383,Math.floor((e.clientX-rect.left)*384/rect.width)));
- y=Math.max(0,Math.min(143,Math.floor((e.clientY-rect.top)*144/rect.height)));draw();
-};
-async function init(){
- const bytes=Uint8Array.from(atob('FIELD_BYTES'),c=>c.charCodeAt(0));
- const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
- data=new Uint8Array(await new Response(stream).arrayBuffer());
- if(data.length!==192*144*384)throw Error('length');
- select(mode);run(playing);
- setInterval(()=>{if(playing&&!document.hidden){k=(k+1)%96;draw()}},80);
-}
-init().catch(()=>{el('#probe').textContent='数据加载失败，请用新版浏览器打开完整文件。'});
-</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#091725" />
+  <meta
+    name="description"
+    content="一轮红日，两种尾流。拖动分界线比较 Re 20 和 Re 100，放大流体刻线，保存属于你的涡街版画。"
+  /><title>涡街 · 风的版画 — 尚尚的流体实验</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #faeaca;
+      --blue: #92e3dc;
+      --red: #ff8757;
+      --muted: #abc0c6;
+      --edge: #334455;
+      --ink: #091725;
+      --mono: ui-monospace, Menlo, Consolas, monospace;
+      --song: 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+    }
+    main {
+      width: min(93%, 1392px);
+      margin: 0 auto 36px;
+    }
+    header,
+    nav,
+    .row,
+    aside,
+    .bar,
+    footer,
+    .controls,
+    .switch,
+    .brand,
+    .legend,
+    .heading,
+    .tools {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    header,
+    .row,
+    aside,
+    footer {
+      justify-content: space-between;
+    }
+    header {
+      border-bottom: 1px solid var(--edge);
+      height: 70px;
+    }
+    a,
+    button,
+    summary {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button {
+      font: inherit;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      touch-action: manipulation;
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 5px;
+    }
+    a:hover,
+    button:hover,
+    summary:hover {
+      color: var(--red);
+    }
+    nav {
+      font-size: 14px;
+      gap: 25px;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .brand {
+      font: 600 14px var(--mono);
+      letter-spacing: 0.13em;
+      gap: 12px;
+    }
+    .logo {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background: var(--red);
+      stroke: var(--ink);
+      stroke-width: 2.4;
+    }
+    .brand small {
+      color: var(--muted);
+      font: 12px var(--mono);
+      letter-spacing: 0.1em;
+    }
+    .row {
+      padding: clamp(24px, 3vw, 42px) 0 21px;
+    }
+    h1 {
+      font: 500 clamp(54px, 6vw, 90px) / 1 var(--song);
+      margin: 0;
+      letter-spacing: 0.09em;
+    }
+    .heading {
+      gap: 24px;
+    }
+    em {
+      font:
+        italic clamp(30px, 4.4vw, 64px) / 1 Georgia,
+        serif;
+      letter-spacing: -0.05em;
+    }
+    .heading:before {
+      content: '';
+      order: 1;
+      width: 1px;
+      height: 42px;
+      background: #766746;
+      transform: skew(-14deg);
+    }
+    .heading em {
+      order: 2;
+    }
+    .controls {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    #hint {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .switch {
+      gap: 0;
+      border: 1px solid #526068;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .switch button {
+      font: 15px var(--mono);
+      padding: 0 19px;
+      color: #ccd5d3;
+      border-right: 1px solid #526068;
+    }
+    .switch button:last-child {
+      border: none;
+    }
+    .switch button[aria-pressed='true'] {
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .switch button:hover:not([aria-pressed='true']) {
+      background: #223845;
+    }
+    .switch button:focus-visible {
+      outline-offset: -4px;
+    }
+    figure {
+      margin: 0;
+      position: relative;
+    }
+    #screen {
+      position: relative;
+      isolation: isolate;
+      aspect-ratio: 8/3;
+      touch-action: none;
+      cursor: crosshair;
+      background: var(--ink);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #screen canvas {
+      position: absolute;
+      inset: 0;
+    }
+    #pin {
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      transform: translate(-50%, -50%);
+      color: #fffbe6;
+      border: 2px solid;
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 1px #06121e,
+        inset 0 0 0 1px #06121e;
+      pointer-events: none;
+      background: #09172555;
+      display: grid;
+      place-items: center;
+    }
+    #screen #glass {
+      inset: auto;
+      width: clamp(100px, 14vw, 160px);
+      height: auto;
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 1px #ead5a4,
+        0 0 0 5px #091725c9,
+        0 6px 25px #06121e4a;
+      pointer-events: none;
+      z-index: 2;
+    }
+    #pin:before {
+      content: '';
+      border-radius: 50%;
+      width: 3px;
+      height: 3px;
+      background: currentColor;
+    }
+    #split {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 42px;
+      transform: translateX(-50%);
+      display: grid;
+      place-items: center;
+      cursor: ew-resize;
+      touch-action: none;
+    }
+    #split:before {
+      content: '';
+      height: 100%;
+      width: 1px;
+      background: var(--paper);
+      position: absolute;
+      box-shadow: 0 0 2px black;
+    }
+    #split b {
+      z-index: 1;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 50%;
+      padding: 7px;
+      display: flex;
+      box-shadow: 0 0 10px #09172580;
+    }
+    #screen .tag {
+      position: absolute;
+      top: 8px;
+      padding: 3px 7px;
+      background: #091725eb;
+      font: 13px var(--mono);
+      pointer-events: none;
+    }
+    #screen .l {
+      left: 6px;
+    }
+    #screen .r {
+      right: 6px;
+    }
+    #screen:not(.duo) .tag,
+    #screen:not(.duo) #split,
+    [hidden] {
+      display: none !important;
+    }
+    #status {
+      position: absolute;
+      top: 42%;
+      text-align: center;
+      width: 100%;
+      pointer-events: none;
+    }
+    aside {
+      margin-top: 8px;
+      min-height: 52px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .legend {
+      gap: 12px;
+      font: 14px var(--mono);
+    }
+    #lo {
+      color: var(--blue);
+    }
+    #hi {
+      color: var(--red);
+    }
+    #scale {
+      width: 130px;
+      height: 10px;
+    }
+    .tools {
+      gap: 24px;
+      color: var(--paper);
+      white-space: nowrap;
+    }
+    #style[aria-pressed='true'] {
+      color: var(--blue);
+    }
+    #tip {
+      flex: auto;
+    }
+    .bar {
+      border-block: 1px solid var(--edge);
+      padding: 22px 0;
+      gap: 28px;
+    }
+    #play {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    #play:hover {
+      background: var(--red);
+    }
+    #play svg {
+      fill: currentColor;
+      stroke: none;
+      width: 24px;
+      height: 24px;
+    }
+    #play[aria-label='播放'] .pause,
+    #play[aria-label='暂停'] .start {
+      display: none;
+    }
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      white-space: nowrap;
+      font: 13px var(--mono);
+      color: var(--muted);
+    }
+    #omega {
+      font: 30px/1.1 var(--mono);
+      color: var(--paper);
+      min-width: 155px;
+    }
+    #omega small {
+      font-size: 15px;
+    }
+    #trace {
+      position: relative;
+      flex: 1;
+      height: 68px;
+      min-width: 60px;
+    }
+    #scrub {
+      opacity: 0;
+      position: absolute;
+      inset: 0;
+      cursor: ew-resize;
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    #trace:focus-within {
+      outline: 1px solid var(--blue);
+    }
+    #stamp {
+      font: 21px var(--mono);
+      color: var(--paper);
+    }
+    #speed {
+      min-width: 52px;
+      color: var(--paper);
+      border: 1px solid #60707a;
+      border-radius: 4px;
+      font: 14px var(--mono);
+      min-height: 34px;
+    }
+    #speed:hover {
+      border-color: var(--red);
+    }
+    footer {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--muted);
+      align-items: flex-start;
+    }
+    details {
+      max-width: 66%;
+    }
+    summary {
+      color: var(--paper);
+    }
+    footer span {
+      font: 12px/1.9 var(--mono);
+      letter-spacing: 0.08em;
+    }
+    footer a {
+      text-decoration: underline;
+      color: var(--paper);
+    }
+    @media (max-width: 900px) {
+      .controls {
+        gap: 4px;
+      }
+      .switch button {
+        padding: 0 14px;
+      }
+      .heading {
+        gap: 15px;
+      }
+      aside {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bar {
+        gap: 16px;
+      }
+      #tip {
+        order: 4;
+        flex-basis: 100%;
+        margin-bottom: 12px;
+      }
+      #omega {
+        min-width: 130px;
+        font-size: 24px;
+      }
+    }
+    @media (max-width: 700px) {
+      main {
+        width: 92%;
+      }
+      header {
+        height: 56px;
+      }
+      nav {
+        gap: 15px;
+        font-size: 13px;
+      }
+      .brand small {
+        display: none;
+      }
+      .logo {
+        width: 25px;
+        height: 25px;
+      }
+      .brand {
+        gap: 7px;
+        font-size: 12px;
+      }
+      .row {
+        padding: 24px 0 14px;
+        gap: 22px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      h1 {
+        font-size: 54px;
+      }
+      em {
+        font-size: clamp(28px, 8.7vw, 44px);
+      }
+      .heading:before {
+        height: 31px;
+      }
+      .controls {
+        width: 100%;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .switch {
+        width: 100%;
+      }
+      .switch button {
+        flex: 1;
+        padding: 0 6px;
+      }
+      #hint {
+        font-size: 13px;
+      }
+      #screen {
+        margin-inline: -4.34%;
+        width: 108.68%;
+      }
+      #pin {
+        width: 13px;
+        height: 13px;
+      }
+      #split b {
+        padding: 4px;
+      }
+      .legend {
+        gap: 7px;
+        font-size: 12px;
+      }
+      .tools {
+        gap: 18px;
+      }
+      aside {
+        font-size: 13px;
+        gap: 5px;
+      }
+      #tip {
+        font-size: 12px;
+      }
+      .bar {
+        display: grid;
+        grid-template-columns: 40px 1fr 56px;
+        row-gap: 12px;
+        padding: 16px 0;
+        column-gap: 13px;
+      }
+      #trace {
+        grid-column: 2;
+        grid-row: 1;
+        height: 58px;
+      }
+      #play {
+        width: 40px;
+        height: 40px;
+      }
+      .metric {
+        font-size: 12px;
+      }
+      #location {
+        grid-column: 1/3;
+        grid-row: 2;
+      }
+      #time {
+        grid-column: 2/4;
+        grid-row: 2;
+        justify-self: end;
+        text-align: right;
+      }
+      #speed {
+        grid-row: 1;
+        grid-column: 3;
+      }
+      #omega {
+        font-size: 20px;
+      }
+      #stamp {
+        font-size: 18px;
+      }
+      footer {
+        display: block;
+      }
+      footer span {
+        display: block;
+        margin-top: 13px;
+      }
+      details {
+        max-width: 100%;
+      }
+      #scale {
+        width: 70px;
+      }
+      #scrub {
+        appearance: none;
+      }
+      #scrub::-webkit-slider-thumb {
+        appearance: none;
+        width: 6px;
+        height: 40px;
+      }
+    }
+    @media (max-width: 430px) {
+      .legend {
+        width: 100%;
+      }
+      .tools {
+        gap: 24px;
+      }
+      #tip {
+        margin-top: 2px;
+      }
+      .brand {
+        letter-spacing: 0.05em;
+      }
+      nav a svg {
+        display: none;
+      }
+    }
+    @media (max-width: 370px) {
+      h1 {
+        font-size: 13vw;
+      }
+      em {
+        font-size: 8vw;
+      }
+      .heading {
+        gap: 12px;
+        white-space: nowrap;
+      }
+    }
+    @media (min-width: 701px) and (max-width: 780px) {
+      h1 {
+        font-size: 46px;
+      }
+      em {
+        font-size: 28px;
+      }
+      .switch button {
+        padding: 0 12px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <a class="brand" href="https://github.com/shangshang21"
+        ><svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M1 14Q8 7 16 14T31 14 M1 20Q8 13 16 20T31 20 M3 25Q8 20 16 25T29 25" /></svg
+        >SHANGSHANG <small> / FLOW STUDIES 01</small></a
+      >
+      <nav>
+        <a href="https://github.com/shangshang21/shangshang21/tree/main/notes/wake"
+          >实验手记 <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18" /></svg
+        ></a>
+        <a href="https://github.com/shangshang21/shangshang21/blob/main/notes/wake/wake.cpp"
+          >源码 <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18" /></svg
+        ></a>
+      </nav>
+    </header>
+    <div class="row">
+      <div class="heading">
+        <h1>涡街</h1>
+        <em lang="en">Vortex Street</em>
+      </div>
+      <div class="controls">
+        <div class="switch" role="group" aria-label="雷诺数">
+          <button aria-pressed="false">Re 20</button><button aria-pressed="true">Re 100</button
+          ><button aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M10 5H3V19H10ZM14 5H21V19H14ZM12 2V22" /></svg>对照
+          </button>
+        </div>
+        <div id="hint">来流匀速，圆柱两侧的漩涡交替脱落。</div>
+      </div>
+    </div>
+    <figure>
+      <div id="screen">
+        <canvas
+          id="field"
+          tabindex="0"
+          aria-label="流体从左向右绕过圆柱，点按或使用方向键移动涡量探针"
+        ></canvas>
+        <div id="pin"></div>
+        <canvas id="glass" width="320" height="320" hidden aria-hidden="true"></canvas>
+        <div class="tag l">Re 20</div>
+        <div class="tag r">Re 100</div>
+        <div
+          id="split"
+          tabindex="0"
+          role="slider"
+          aria-label="分界位置"
+          aria-valuemin="8"
+          aria-valuemax="92"
+          aria-valuenow="50"
+        >
+          <b
+            ><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5" /></svg
+          ></b>
+        </div>
+        <div id="status" role="status">正在展开流场…</div>
+      </div>
+      <aside>
+        <div class="legend">
+          <span id="lo">↻ 顺时针</span><canvas hidden id="scale" width="255" height="1"></canvas
+          ><span id="hi">↺ 逆时针</span>
+        </div>
+        <div id="tip">按住放大，拖动探针观察波形。</div>
+        <div class="tools">
+          <button id="style" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M3 18H21V6H3ZM7 6v6m5-6v4m5-4v6" /></svg
+            ><span>定量色标</span>
+          </button>
+          <button id="save">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>保存此帧
+          </button>
+        </div>
+      </aside>
+      <div class="bar">
+        <button id="play" aria-label="播放">
+          <svg viewBox="0 0 24 24">
+            <path class="pause" d="M5 3h5v18H5zM14 3h5v18h-5z" />
+            <path class="start" d="M6 3l15 9-15 9z" />
+          </svg>
+        </button>
+        <div id="location" class="metric"><output id="omega">—</output><span id="coords"></span></div>
+        <div id="trace">
+          <canvas id="chart" aria-hidden="true"></canvas
+          ><input
+            id="scrub"
+            type="range"
+            min="0"
+            max="95"
+            step="1"
+            value="34"
+            aria-label="拖动查看探针涡量时间序列"
+          />
+        </div>
+        <div id="time" class="metric"><output id="stamp">—</output><span id="counter"></span></div>
+        <button id="speed" aria-label="切换回放速度">1×</button>
+      </div>
+      <figcaption>
+        <footer>
+          <details>
+            <summary>怎么读这幅图？</summary>
+            <p>
+              左边的圆盘是固定的圆柱，来流从左向右。直径 D 和流速 U 不变，改变黏度就改变了雷诺数
+              Re。切到对照模式，左右拖动分界线，看同一时刻的两种流动。
+            </p>
+            <p>
+              刻线跟随涡量变化，星点和圆环是版画装饰。按「定量色标」可查看未加刻线的涡量场。ωD/U
+              为无量纲涡量，顺时针为负，逆时针为正。探针读取最近格点，读数分辨率约 0.0059，色标截断在
+              ±3，探针在圆柱内部时不取值。波形纵轴范围固定为 ±3，横轴覆盖 96
+              帧。分屏时波形来自探针所在的一侧。
+            </p>
+            <p>
+              按空格暂停，左右拖动波形逐帧查看。选中图后可用方向键移动探针。每组回放取模拟的最后 96
+              帧，tU/D 从 132.125 到 144，到达终点后回到起点。回放数据已嵌入，支持离线使用。
+            </p>
+            <a href="https://github.com/shangshang21/shangshang21/tree/main/notes/wake"
+              >查看模拟与误差分析 ↗</a
+            >
+          </details>
+          <span>D2Q9　/　384 × 144　/　96 FRAMES</span>
+        </footer>
+      </figcaption>
+    </figure>
+  </main>
+  <script>
+    'use strict';
+    const $ = (id) => document.getElementById(id);
+    const width = 384,
+      height = 144,
+      size = width * height;
+    const stage = $('screen'),
+      canvas = $('field'),
+      view = canvas.getContext('2d', { alpha: false });
+    const buttons = document.querySelectorAll('.switch button');
+    const photo = $('chart'),
+      chart = photo.getContext('2d');
+    const palette = Uint8Array.from(atob('COLOR_BYTES'), (c) => c.charCodeAt(0));
+    let k = 34,
+      x = 174,
+      y = 60,
+      mode = 1,
+      divider = 50,
+      data,
+      rate = 1,
+      measure = false,
+      play = false;
+    const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+    const pad = (n) => ('0' + n).slice(-2);
+    const time = () => (132.125 + k / 8).toFixed(3);
+    const active = () => (mode === 2 ? Number((x + 0.5) * 100 >= width * divider) : mode);
+    const offset = (m, t) => (96 * m + t) * size;
+    const probe = (t) => data[offset(active(), t) + width * y + x];
+    const solid = () => (x - 48) ** 2 + (71 - y) ** 2 <= 144;
+    const paper = '#f8e7c5',
+      ink = '#091725',
+      red = '#ff8757',
+      blue = '#92e3dc';
+    const surface = (w, h) => {
+      const el = document.createElement('canvas');
+      el.width = w;
+      el.height = h;
+      return el;
+    };
+    // Precompute a pen palette. Signed values remain in the simulation grid.
+    // The lookup includes a narrow highlight and a faint second stroke per contour.
+    const mix = (a, b, u) => a + (b - a) * clamp(u, 0, 1);
+    const book = new Uint8ClampedArray(65536 * 4);
+    const baseInk = new Uint8ClampedArray(65536 * 4);
+    for (let i = 0; i < 65536; i++) {
+      const z = (i / 32767.5 - 1) * 3,
+        q = Math.abs(z),
+        u = Math.log1p(6 * q);
+      const p = 1.85 * u ** 1.45 + 1.6 * u,
+        t = clamp((q - 0.016) * 14, 0, 1);
+      const wave = (a) => Math.abs(a - Math.floor(a + 0.5));
+      const contour =
+        Math.exp(-((wave(p) / 0.054) ** 2)) + 0.49 * Math.exp(-((wave(p + 0.19) / 0.034) ** 2));
+      const heavy = Math.exp(-((wave(3 * u) / 0.048) ** 2));
+      const body = z > 0 ? [197, 51, 22] : [15, 114, 138];
+      const line = z > 0 ? [255, 183, 99] : [153, 222, 215];
+      const light = [255, 235, 193];
+      for (let j = 0; j < 3; j++) {
+        let v = mix([9, 23, 37][j], body[j], u * 0.52);
+        // Mean tint for densely spaced strokes below the display resolution.
+        baseInk[4 * i + j] = mix(mix(v, line[j], 0.19 * t), light[j], 0.09 * t);
+        v = mix(v, line[j], t * contour * 0.91);
+        book[4 * i + j] = mix(v, light[j], Math.max(heavy * t * 0.93, (u - 2.65) * 1.25));
+      }
+      book[4 * i + 3] = Math.round(255 * clamp(q * 5, 0, 1));
+    }
+    const scale = $('scale').getContext('2d'),
+      strip = scale.createImageData(255, 1);
+    for (let i = 0; i < 255; i++) {
+      strip.data.set(palette.subarray(3 * i, 3 * i + 3), 4 * i);
+      strip.data[4 * i + 3] = 255;
+    }
+    scale.putImageData(strip, 0, 0);
+
+    // Fixed details are drawn once at device resolution. No image downloads.
+    function sky(W, H) {
+      const back = surface(W, H),
+        c = back.getContext('2d');
+      let seed = 2107;
+      const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+      c.fillStyle = ink;
+      c.fillRect(0, 0, W, H);
+      c.save();
+      c.scale(W / 2048, H / 768);
+      c.translate((48.5 * 2048) / 384, (71.5 * 768) / 144);
+      const grad = c.createRadialGradient(0, 0, 0, 0, 0, 1160);
+      grad.addColorStop(0, '#233f51');
+      grad.addColorStop(1, ink);
+      c.fillStyle = grad;
+      c.fillRect(-280, -400, 2100, 800);
+      c.strokeStyle = '#e9c2856b';
+      c.lineWidth = 1.15;
+      for (const r of [98, 144, 148, 202, 280, 288, 392, 525, 530, 744, 1030, 1350, 1620]) {
+        c.beginPath();
+        c.arc(0, 0, r, 0, Math.PI * 2);
+        c.stroke();
+      }
+      c.beginPath();
+      for (let i = 0; i < 360; i++) {
+        const a = (i * Math.PI) / 180,
+          cos = Math.cos(a),
+          sin = Math.sin(a);
+        const end = i % 10 ? (i % 5 ? 293 : 302) : 310;
+        c.moveTo(288 * cos, 288 * sin);
+        c.lineTo(end * cos, end * sin);
+      }
+      c.strokeStyle = '#f9c17e99';
+      c.stroke();
+      c.restore();
+      for (let i = 0; i < 1740; i++) {
+        const a = random() * W,
+          b = random() * H,
+          sz = (random() ** 5 * W) / 1390 + 0.3;
+        c.globalAlpha = 0.18 + random() * 0.66;
+        c.fillStyle = paper;
+        c.fillRect(a, b, sz, sz);
+        if (i % 48 === 0) {
+          c.fillRect(a - 4, b, 9, 1);
+          c.fillRect(a, b - 4, 1, 9);
+        }
+      }
+      c.globalAlpha = 1;
+      const pixels = c.getImageData(0, 0, W, H).data;
+      const grain = new Int8Array(W * H);
+      for (let j = 0; j < grain.length; j++) grain[j] = Math.round((random() + random() - 1) * 10);
+      return { pixels, grain };
+    }
+    function disk(c, W) {
+      const s = W / 384;
+      c.save();
+      c.translate(48.5 * s, 71.5 * s);
+      c.scale(s, s);
+      const circle = (r, color) => {
+        c.beginPath();
+        c.arc(0, 0, r, 0, Math.PI * 2);
+        c.fillStyle = color;
+        c.fill();
+      };
+      if (measure) {
+        circle(12.3, '#fffbec');
+        circle(11.9, ink);
+      } else {
+        circle(13.4, ink);
+        circle(13.05, paper);
+        circle(12.62, ink);
+        const light = c.createLinearGradient(0, -12, 0, 12);
+        light.addColorStop(0, '#ffb64e');
+        light.addColorStop(0.52, '#ff642d');
+        light.addColorStop(1, '#dc351b');
+        circle(12, light);
+        c.clip();
+        c.fillStyle = ink;
+        for (let r = 2; r <= 12; r += 1.15) c.fillRect(-12, r, 24, 0.1 + 0.032 * r);
+      }
+      c.restore();
+    }
+    // Catmull-Rom interpolation is for printing only. The probe always samples the original grid.
+    function weights(s) {
+      return Array.from({ length: s }, (_, i) => {
+        const t = (i + 0.5) / s + 0.5,
+          a = t % 1,
+          b = a * a,
+          h = a * b;
+        return [
+          Math.floor(t) - 1,
+          (2 * b - a - h) * 0.5,
+          1 - 2.5 * b + 1.5 * h,
+          (a + 4 * b - 3 * h) * 0.5,
+          (h - b) * 0.5,
+        ];
+      });
+    }
+    function renderer(s) {
+      const W = 384 * s,
+        H = 144 * s,
+        rows = new Float32Array(W * height);
+      const { pixels, grain } = sky(W, H),
+        frame = new ImageData(W, H),
+        dst = frame.data,
+        interp = weights(s);
+      const soft = new Float32Array(size),
+        scratch = new Float32Array(size);
+      const bank = surface(W, H),
+        g = bank.getContext('2d', { alpha: false });
+      const raw = surface(width, height),
+        rawG = raw.getContext('2d'),
+        plain = rawG.createImageData(width, height);
+      function draw(m, t) {
+        const base = offset(m, t);
+        if (measure) {
+          for (let i = 0; i < size; i++) {
+            const j = Math.round(data[base + i]) * 3;
+            plain.data[4 * i] = palette[j];
+            plain.data[4 * i + 1] = palette[j + 1];
+            plain.data[4 * i + 2] = palette[j + 2];
+            plain.data[4 * i + 3] = 255;
+          }
+          rawG.putImageData(plain, 0, 0);
+          g.drawImage(raw, 0, 0, W, H);
+          disk(g, W);
+          return bank;
+        }
+        // Smooth quantization steps only for print. The two passes use a five-tap binomial kernel.
+        for (let row = 0; row < size; row += width) {
+          for (let i = 0; i < width; i++) {
+            const h = base + row;
+            scratch[row + i] =
+              (data[h + Math.max(0, i - 2)] +
+                4 * data[h + Math.max(0, i - 1)] +
+                6 * data[h + i] +
+                4 * data[h + Math.min(383, i + 1)] +
+                data[h + Math.min(383, i + 2)]) /
+              16;
+          }
+        }
+        for (let r = 0; r < height; r++) {
+          const row = r * width,
+            l = Math.max(0, r - 2) * width,
+            m = Math.max(0, r - 1) * width;
+          const n = Math.min(143, r + 1) * width,
+            o = Math.min(143, r + 2) * width;
+          for (let i = 0; i < width; i++) {
+            soft[row + i] =
+              (scratch[l + i] +
+                4 * scratch[m + i] +
+                6 * scratch[row + i] +
+                4 * scratch[n + i] +
+                scratch[o + i]) /
+              16;
+          }
+        }
+        for (let j = 0; j < height; j++) {
+          const start = width * j;
+          for (let i = 0; i < W; i++) {
+            const w = interp[i % s],
+              q = Math.floor(i / s) + w[0];
+            rows[j * W + i] =
+              soft[start + Math.max(0, q - 1)] * w[1] +
+              soft[start + Math.max(0, q)] * w[2] +
+              soft[start + Math.min(383, q + 1)] * w[3] +
+              soft[start + Math.min(383, q + 2)] * w[4];
+          }
+        }
+        for (let j = 0; j < H; j++) {
+          const w = interp[j % s],
+            q = Math.floor(j / s) + w[0];
+          const a = Math.max(0, q - 1) * W,
+            b = Math.max(0, q) * W,
+            c = Math.min(143, q + 1) * W,
+            d = Math.min(143, q + 2) * W;
+          const hatch = ((j * 2) / s) % 3 < 0.55 ? 1 : 0;
+          let previous = 127;
+          for (let i = 0; i < W; i++) {
+            const z = rows[a + i] * w[1] + rows[b + i] * w[2] + rows[c + i] * w[3] + rows[d + i] * w[4];
+            const l = Math.max(0, Math.min(65535, z * (65535 / 254))) << 2;
+            const jx = j * W + i,
+              p = jx << 2,
+              t = book[l + 3] / 255,
+              noise = grain[jx] + t * hatch * 10;
+            // Fade the finest hatch marks wherever the contours would alias.
+            const dy = Math.abs(rows[c + i] - rows[b + i]) / s;
+            const density = (Math.abs(previous - z) + dy) / (9 + Math.abs(z - 127));
+            const f = Math.min(1, Math.max(0, density * 9 - 0.25));
+            previous = z;
+            dst[p] = pixels[p] + (book[l] + (baseInk[l] - book[l]) * f - pixels[p]) * t + noise;
+            dst[p + 1] =
+              pixels[p + 1] +
+              (book[l + 1] + (baseInk[l + 1] - book[l + 1]) * f - pixels[p + 1]) * t +
+              noise;
+            dst[p + 2] =
+              pixels[p + 2] +
+              (book[l + 2] + (baseInk[l + 2] - book[l + 2]) * f - pixels[p + 2]) * t +
+              noise;
+            dst[p + 3] = 255;
+          }
+        }
+        g.putImageData(frame, 0, 0);
+        disk(g, W);
+        return bank;
+      }
+      return function print(target) {
+        if (mode === 2) {
+          target.drawImage(draw(0, k), 0, 0);
+          target.save();
+          target.beginPath();
+          target.rect((W * divider) / 100, 0, W, H);
+          target.clip();
+          target.drawImage(draw(1, k), 0, 0);
+          target.restore();
+        } else target.drawImage(draw(mode, k), 0, 0);
+      };
+    }
+    let printFrame;
+    function resize() {
+      const s = clamp(Math.ceil((stage.clientWidth * Math.min(2, devicePixelRatio)) / 384), 3, 5);
+      if (canvas.width !== s * width) {
+        canvas.width = s * width;
+        canvas.height = s * height;
+        printFrame = renderer(s);
+      }
+      photo.width = Math.floor(photo.clientWidth * 2);
+      photo.height = Math.floor(photo.clientHeight * 2);
+      paint();
+    }
+    function trace() {
+      const w = photo.width,
+        h = photo.height,
+        mid = h / 2;
+      chart.clearRect(0, 0, w, h);
+      chart.lineWidth = 2;
+      chart.strokeStyle = '#536371';
+      chart.beginPath();
+      chart.moveTo(0, mid);
+      chart.lineTo(w, mid);
+      for (let j = 0; j < 96; j += 8) {
+        const a = (j * w) / 95;
+        chart.moveTo(a, mid - 6);
+        chart.lineTo(a, mid + 6);
+      }
+      chart.stroke();
+      if (solid()) return;
+      const v = (t) => mid - ((probe(t) - 127) / 127) * (mid - 9);
+      const pos = 4 + ((w - 8) * k) / 95;
+      chart.lineWidth = 3;
+      chart.beginPath();
+      for (let i = 0; i < 96; i++) chart.lineTo(4 + (i * (w - 8)) / 95, v(i));
+      const grad = chart.createLinearGradient(0, mid - 6, 0, mid + 6);
+      grad.addColorStop(0, red);
+      grad.addColorStop(1, blue);
+      chart.strokeStyle = grad;
+      chart.stroke();
+      chart.beginPath();
+      chart.lineWidth = 2;
+      chart.moveTo(pos, 1);
+      chart.lineTo(pos, h - 1);
+      chart.strokeStyle = paper;
+      chart.stroke();
+      chart.beginPath();
+      chart.arc(pos, v(k), 7, 0, 2 * Math.PI);
+      chart.fillStyle = paper;
+      chart.fill();
+    }
+    // While dragging, keep a magnified sample away from the finger.
+    const lens = $('glass'),
+      glass = lens.getContext('2d');
+    function loupe() {
+      if (lens.hidden) return;
+      const diameter = lens.offsetWidth;
+      const px = (x + 0.5) / 384,
+        py = (y + 0.5) / 144;
+      const w = stage.clientWidth,
+        h = stage.clientHeight;
+      const left = px < 0.5 ? px * w + 44 : px * w - 44 - diameter;
+      lens.style.left = clamp(left, 6, w - diameter - 6) + 'px';
+      lens.style.top = clamp(py * h - diameter / 2, 5, h - diameter - 5) + 'px';
+      const span = (diameter * canvas.width) / (2.6 * w);
+      glass.fillStyle = ink;
+      glass.fillRect(0, 0, 320, 320);
+      glass.drawImage(
+        canvas,
+        px * canvas.width - span / 2,
+        py * canvas.height - span / 2,
+        span,
+        span,
+        0,
+        0,
+        320,
+        320,
+      );
+      glass.strokeStyle = paper;
+      glass.lineWidth = 2;
+      glass.beginPath();
+      glass.arc(160, 160, 11, 0, Math.PI * 2);
+      for (let j = 0; j < 4; j++) {
+        const a = (j * Math.PI) / 2,
+          dx = Math.cos(a),
+          dy = Math.sin(a);
+        glass.moveTo(160 + dx * 16, 160 + dy * 16);
+        glass.lineTo(160 + dx * 46, 160 + dy * 46);
+      }
+      glass.shadowColor = ink;
+      glass.shadowBlur = 4;
+      glass.stroke();
+      glass.shadowBlur = 0;
+    }
+    function read() {
+      if (!data) return;
+      const q = probe(k);
+      $('pin').style.left = ((x + 0.5) * 100) / width + '%';
+      $('pin').style.top = ((y + 0.5) * 100) / height + '%';
+      $('coords').textContent =
+        'x/D ' + ((x - 48) / 24).toFixed(2) + '   y/D ' + ((71 - y) / 24).toFixed(2);
+      const v = ((q - 127) * 3) / 127;
+      const value = solid() ? '圆柱内' : (v > 0 ? '+' : '') + v.toFixed(3);
+      $('omega').innerHTML = value + ' <small>ωD/U</small>';
+      $('omega').style.color = solid() || q === 127 ? paper : q < 127 ? blue : red;
+      $('stamp').textContent = 'tU/D ' + time();
+      $('counter').textContent = 'Re ' + (active() ? 100 : 20) + '  ·  ' + pad(k + 1) + ' / 96';
+      $('scrub').value = k;
+      trace();
+      loupe();
+    }
+    function paint() {
+      if (!data || !printFrame) return;
+      printFrame(view);
+      read();
+    }
+    function select(m) {
+      mode = m;
+      stage.classList.toggle('duo', m === 2);
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === m));
+      $('hint').textContent = [
+        '黏度较高，圆柱后的尾流趋于对称。',
+        '来流匀速，圆柱两侧的漩涡交替脱落。',
+        '拖动分界线，比较同一时刻的两股尾流。',
+      ][m];
+      $('split').style.left = divider + '%';
+      paint();
+    }
+    buttons.forEach((b, i) => (b.onclick = () => select(i)));
+    function move(e) {
+      const r = stage.getBoundingClientRect();
+      x = clamp(Math.floor(((e.clientX - r.left) * width) / r.width), 0, width - 1);
+      y = clamp(Math.floor(((e.clientY - r.top) * height) / r.height), 0, height - 1);
+      read();
+    }
+    function divide(value) {
+      divider = clamp(Math.round(value), 8, 92);
+      $('split').style.left = divider + '%';
+      $('split').setAttribute('aria-valuenow', divider);
+      paint();
+    }
+    function drag(el, fn) {
+      el.onpointerdown = (e) => {
+        if (e.button !== 0) return;
+        el.setPointerCapture(e.pointerId);
+        fn(e);
+      };
+      el.onpointermove = (e) => {
+        if (el.hasPointerCapture(e.pointerId)) fn(e);
+      };
+    }
+    canvas.addEventListener('pointerdown', (e) => {
+      if (e.button === 0) lens.hidden = false;
+    });
+    canvas.addEventListener('lostpointercapture', () => {
+      lens.hidden = true;
+    });
+    drag(canvas, move);
+    drag($('split'), (e) => {
+      const rect = stage.getBoundingClientRect();
+      divide((100 * (e.clientX - rect.left)) / rect.width);
+    });
+    $('split').onkeydown = (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        divide(divider + (e.key === 'ArrowLeft' ? -1 : 1));
+      }
+    };
+    canvas.onkeydown = (e) => {
+      const dx = Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft'),
+        dy = Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp');
+      if (dx || dy) {
+        e.preventDefault();
+        x = clamp(x + dx, 0, 383);
+        y = clamp(y + dy, 0, 143);
+        read();
+      }
+    };
+    $('style').onclick = () => {
+      measure = !measure;
+      $('style').setAttribute('aria-pressed', measure);
+      $('style').querySelector('span').textContent = measure ? '版画视图' : '定量色标';
+      $('lo').textContent = measure ? '−3' : '↻ 顺时针';
+      $('hi').textContent = measure ? '+3' : '↺ 逆时针';
+      $('scale').hidden = !measure;
+      paint();
+    };
+    let last = 0;
+    function run(b) {
+      play = b;
+      last = performance.now();
+      $('play').setAttribute('aria-label', b ? '暂停' : '播放');
+    }
+    $('play').onclick = () => run(!play);
+    $('scrub').oninput = (e) => {
+      run(false);
+      k = Number(e.target.value);
+      paint();
+    };
+    $('speed').onclick = () => {
+      rate = rate === 1 ? 0.5 : rate === 0.5 ? 0.25 : 1;
+      $('speed').textContent = rate + '×';
+    };
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && !e.repeat && !e.target.closest('button,a,summary,input')) {
+        e.preventDefault();
+        run(!play);
+      }
+    });
+    function animate(now) {
+      if (play && data && now - last >= 80 / rate) {
+        last = now - ((now - last) % (80 / rate));
+        k = (k + 1) % 96;
+        paint();
+      }
+      requestAnimationFrame(animate);
+    }
+    new ResizeObserver(resize).observe(stage);
+    // The download is a print of the selected frame, without the draggable handles.
+    $('save').onclick = () => {
+      if (!data) return;
+      const sheet = surface(1920, 960),
+        c = sheet.getContext('2d');
+      c.fillStyle = ink;
+      c.fillRect(0, 0, sheet.width, sheet.height);
+      c.save();
+      c.translate(0, 126);
+      renderer(5)(c);
+      c.restore();
+      c.fillStyle = paper;
+      c.font = '56px "Songti SC",serif';
+      c.fillText('涡 街', 55, 85);
+      c.font = 'italic 52px Georgia,serif';
+      c.fillText('Vortex Street', 236, 85);
+      c.font = '24px Menlo,monospace';
+      c.textAlign = 'right';
+      c.fillText('SHANGSHANG   /   FLOW STUDIES   01', 1865, 76);
+      if (mode === 2) {
+        c.fillRect(19.2 * divider, 126, 2, 720);
+      }
+      c.textAlign = 'left';
+      c.fillText(mode === 2 ? 'Re 20   |   Re 100' : 'Re ' + (mode ? 100 : 20), 55, 920);
+      c.textAlign = 'right';
+      c.fillText('tU/D  ' + time() + '    /    ' + pad(k + 1) + ' OF 96', 1865, 920);
+      if (measure) {
+        c.drawImage($('scale'), 828, 899, 264, 14);
+        c.fillText('−3', 810, 918);
+        c.textAlign = 'left';
+        c.fillText('+3   ωD/U', 1112, 918);
+      }
+      const a = document.createElement('a');
+      a.download = 'wake-' + ['20', '100', 'split'][mode] + '-' + pad(k + 1) + '.png';
+      a.href = sheet.toDataURL('image/png');
+      a.click();
+    };
+    async function init() {
+      const bytes = Uint8Array.from(atob('FIELD_BYTES'), (c) => c.charCodeAt(0));
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      const raw = new Uint8Array(await new Response(stream).arrayBuffer());
+      if (raw.length !== 192 * size * 2) throw Error('length');
+      const packed = new DataView(raw.buffer);
+      const unpacked = new Float32Array(192 * size);
+      for (let i = 0, value = 0; i < unpacked.length; i++) {
+        if (i % width === 0) value = 0;
+        value += packed.getInt16(i * 2, true);
+        unpacked[i] = value / 4;
+      }
+      data = unpacked;
+      resize();
+      select(1);
+      $('status').hidden = true;
+      run(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+      requestAnimationFrame(animate);
+    }
+    init().catch(() => {
+      $('status').textContent = '流场加载失败，请用新版浏览器打开完整文件。';
+    });
+  </script>
 </html>
