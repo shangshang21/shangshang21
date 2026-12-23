@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>涡街 · 圆柱尾流观察台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3e9;color:#142e3a;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1160px;margin:4vh auto;padding:0 4vw}
+header,footer,nav,.bar,.read{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font:italic clamp(36px,6vw,72px)/1.12 Georgia,serif;margin:.18em 0 .27em}
+small,output,button{font:14px/1.5 Menlo,monospace}
+small{letter-spacing:.06em;color:#446568}
+button{background:transparent;color:inherit;padding:9px 17px;border:1px solid #142e3a;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#142e3a;color:#f6f3e9}
+figure{margin:1em 0;border-block:1px solid #93a5a5}
+canvas{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
+figcaption{font-size:13px;padding:9px 0;color:#37565a}
+input{flex:1;accent-color:#b9381b;min-width:100px}
+footer{margin:24px 0 12px;padding-top:18px;border-top:1px solid #93a5a5}
+p{font-size:14px;margin:8px 0}
+#scale{display:inline-block;width:114px;background:linear-gradient(90deg,#081d35,#157385,#f6f3e9,#e8552e,#601830);height:10px}
+@media(max-width:600px){main{margin:16px auto}button{padding:8px 12px}output,small{font-size:12px}header{margin-bottom:18px}.read{gap:8px}#scale{width:70px}}
+</style>
+<main>
+<small>SHANGSHANG　/　FLOW STUDIES　01</small>
+<header><h1>Vortex street</h1><nav aria-label="雷诺数">
+<button id="low" aria-pressed="false">Re 20</button><button id="high" aria-pressed="true">Re 100</button></nav></header>
+<div class="read"><strong>圆柱尾流观察台</strong><small>ωD/U　−3　<span id="scale"></span>　+3</small></div>
+<figure><canvas width="1152" height="432" aria-label="从左向右的圆柱绕流，蓝色与红色表示相反旋向"></canvas>
+<figcaption class="read"><span>点按流场移动探针</span><output id="probe">正在加载数据…</output></figcaption></figure>
+<div class="bar"><button id="play">暂停</button><input type="range" min="0" max="95" value="0" aria-label="时间帧"><output id="stamp"></output></div>
+<footer><strong id="note"></strong><small>2D　/　D2Q9　/　24 CELLS PER D</small></footer>
+<p>试试先暂停，拖到一个涡旋中心，再切换雷诺数。两组画面共用时间轴和色标，读数取最近格点，圆柱内部不取值。</p>
+<p>每组包含模拟末段的 96 帧，时间从 132.125 到 144，播完回到起点。颜色在 ±3 处饱和。回放已计算的数据，离线可用。</p>
+</main>
+<script>
+const el=s=>document.querySelector(s), canvas=el('canvas'), g=canvas.getContext('2d');
+const buffer=document.createElement('canvas');
+buffer.width=384;buffer.height=144;
+const ctx=buffer.getContext('2d'), image=ctx.createImageData(384,144);
+const scale=Uint8Array.from(atob('COLOR_BYTES'),c=>c.charCodeAt(0));
+const slider=el('input'), play=el('#play'), low=el('#low'), high=el('#high');
+let data,mode=1,x=144,y=71,k=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){
+ if(!data)return;
+ const base=(mode*96+k)*384*144;
+ for(let i=0;i<384*144;i++){
+   const j=data[base+i]*3;
+   image.data[4*i]=scale[j];image.data[4*i+1]=scale[j+1];image.data[4*i+2]=scale[j+2];image.data[4*i+3]=255;
+ }
+ ctx.putImageData(image,0,0);g.drawImage(buffer,0,0,1152,432);
+ function disk(i,j,r,color,stroke){
+   g.beginPath();g.arc(i*3+1.5,j*3+1.5,r,0,Math.PI*2);
+   g.fillStyle=color;g.fill();g.strokeStyle=stroke;g.lineWidth=2;g.stroke();
+ }
+ disk(48,71,36,'#142e3a','#fff');disk(x,y,7,'#fff','#142e3a');
+ const q=data[base+y*384+x];
+ const v=(x-48)**2+(71-y)**2<=144?'固体':q===254?'≥ +3':q===0?'≤ −3':((q-127)*3/127).toFixed(2);
+ el('#probe').textContent='x/D '+((x-48)/24).toFixed(2)+'   y/D '+((71-y)/24).toFixed(2)+'   ωD/U '+v;
+ el('#stamp').textContent='tU/D '+(132.125+k/8).toFixed(3);slider.value=k;
+}
+function select(m){
+ mode=m;low.setAttribute('aria-pressed',m===0);high.setAttribute('aria-pressed',m===1);
+ el('#note').textContent=m?'Re 100　涡旋交替脱落':'Re 20　尾流接近对称';draw();
+}
+function run(v){playing=v;play.textContent=v?'暂停':'播放'}
+low.onclick=()=>select(0);high.onclick=()=>select(1);play.onclick=()=>run(!playing);
+slider.oninput=()=>{run(false);k=Number(slider.value);draw()};
+canvas.onpointerdown=e=>{
+ const rect=canvas.getBoundingClientRect();
+ x=Math.max(0,Math.min(383,Math.floor((e.clientX-rect.left)*384/rect.width)));
+ y=Math.max(0,Math.min(143,Math.floor((e.clientY-rect.top)*144/rect.height)));draw();
+};
+async function init(){
+ const bytes=Uint8Array.from(atob('FIELD_BYTES'),c=>c.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ data=new Uint8Array(await new Response(stream).arrayBuffer());
+ if(data.length!==192*144*384)throw Error('length');
+ select(mode);run(playing);
+ setInterval(()=>{if(playing&&!document.hidden){k=(k+1)%96;draw()}},80);
+}
+init().catch(()=>{el('#probe').textContent='数据加载失败，请用新版浏览器打开完整文件。'});
+</script>
+</html>
