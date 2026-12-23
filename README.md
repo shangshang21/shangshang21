@@ -2,7 +2,7 @@
 
 我是尚尚，独立开发者。我和 AI 一起做实验，从一块屏幕的背光固件，到两个智能体的对局，再到风吹过圆柱时留下的涡旋。
 
-[流体模拟](https://shangshang21.github.io/shangshang21/)　／　[多智能体](https://shangshang21.github.io/shangshang21/arena/)　／　[硬件与固件](https://github.com/shangshang21/microglow-miniled)　／　[数据系统](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md)　／　[三维制作](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)　／　[影像](https://github.com/shangshang21/ai-video-ad-case-study)
+[流体模拟](https://shangshang21.github.io/shangshang21/)　／　[多智能体](https://shangshang21.github.io/shangshang21/arena/)　／　[硬件与固件](https://shangshang21.github.io/shangshang21/microglow/)　／　[数据系统](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md)　／　[三维制作](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)　／　[影像](https://github.com/shangshang21/ai-video-ad-case-study)
 
 [![01 涡街 · 用朱红与青碧色的刻线呈现圆柱尾流。点击进入交互观察台](notes/wake/images/cover.jpg)](https://shangshang21.github.io/shangshang21/)
 
@@ -20,13 +20,13 @@
 
 [进入双机擂台](https://shangshang21.github.io/shangshang21/arena/)　·　[裁判规则与九种推演](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)　·　[20 回合数据](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/rounds.csv)　·　[复演脚本](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/replay.py)
 
-## 03　微光 · 让一块 Mini LED 屏重新显示黑夜
+[![03 微光 · 拆开 Mini LED 看日食。拖动亮区，观察背光阵列如何响应](notes/microglow/cover.jpg)](https://shangshang21.github.io/shangshang21/microglow/)
 
-一台 400 元的便携屏，明明能做分区背光，显示黑色时却泛紫。我拆机核对面板和驱动板，沿着信号链找到了缺失的初始化步骤，给这块板的固件补上了 **72 字节**的初始化代码。
+### 一块 400 元的屏幕，为什么亮得起来却暗不下去？
 
-断电冷启动后，分区背光依然有效。Windows 控制面板能读到开关状态变化，但肉眼看不到对应变化，所以公开版停用了这个开关。
+黑底总泛紫。我沿着驱动板查到面板的背光接口，给启动流程补上了 72 字节的初始化代码。断电重启后，亮块周围的黑底终于暗了下来。电脑端的分区开关仍然没有可见效果，我在公开版里停用了它。
 
-[实拍与排查记录](https://github.com/shangshang21/microglow-miniled)　·　[固件技术说明](https://github.com/shangshang21/microglow-miniled/blob/main/docs/技术说明.md)　·　[Windows 控制面板](https://github.com/shangshang21/microglow-miniled/tree/main/apps)
+[拆开背光看原理](https://shangshang21.github.io/shangshang21/microglow/)　·　[实拍与排查记录](https://github.com/shangshang21/microglow-miniled)　·　[固件技术说明](https://github.com/shangshang21/microglow-miniled/blob/main/docs/技术说明.md)　·　[Windows 控制面板](https://github.com/shangshang21/microglow-miniled/tree/main/apps)
 
 ## 04　工具与数据 · 一次操作应该算几次？
 

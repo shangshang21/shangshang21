@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <title>微光 · Mini LED</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #08090b;
+      color: #f7f4ed;
+      font:
+        500 22px/1.3 'Helvetica Neue',
+        Helvetica,
+        Arial,
+        sans-serif;
+    }
+    main {
+      width: 1920px;
+      height: 795px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 65% 62%, #522b121d, transparent 57%),
+        linear-gradient(100deg, #0e0e10, #08090b 63%);
+    }
+    canvas {
+      position: absolute;
+      right: 6px;
+      top: -12px;
+      width: 1000px;
+      height: 817px;
+    }
+    div {
+      position: absolute;
+      left: 96px;
+      top: 0;
+      width: 835px;
+      height: 100%;
+    }
+    label,
+    .line {
+      font:
+        normal 23px/1.5 'SF Mono',
+        Menlo,
+        monospace;
+      letter-spacing: 0.12em;
+      color: #fcb060;
+    }
+    label {
+      display: flex;
+      gap: 27px;
+      align-items: center;
+      position: absolute;
+      top: 106px;
+    }
+    label:before {
+      content: '';
+      display: block;
+      width: 68px;
+      height: 3px;
+      background: #fba755;
+    }
+    h1 {
+      font-size: 162px;
+      font-weight: 500;
+      letter-spacing: -0.069em;
+      line-height: 1.12;
+      margin: 204px 0 31px -9px;
+    }
+    h1:after {
+      content: '';
+      background: #ffad50;
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      margin-left: 13px;
+      box-shadow: 0 0 22px #ff861069;
+    }
+    h2 {
+      font-size: 56px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      margin: 0;
+    }
+    .line {
+      position: absolute;
+      bottom: 114px;
+      display: flex;
+      gap: 23px;
+      align-items: center;
+    }
+    .line span {
+      font:
+        400 30px/1.2 system-ui,
+        sans-serif;
+      letter-spacing: 0.1em;
+      color: #f0ebe3;
+    }
+    .line svg {
+      width: 62px;
+    }
+    .chips {
+      position: absolute;
+      bottom: 66px;
+      width: 815px;
+      height: 17px;
+      display: grid;
+      grid-template-columns: repeat(72, 1fr);
+      gap: 4px;
+    }
+    .chips b {
+      background: linear-gradient(#ffe6b5, #ee9030);
+      box-shadow: 0 0 10px #ff780027;
+    }
+    .chips b.dark {
+      background: #24252a;
+      box-shadow: none;
+    }
+  </style>
+  <main>
+    <div>
+      <label>03　/　DISPLAY ENGINEERING</label>
+      <h1>MicroGlow</h1>
+      <h2>微光 · 72 字节，找回暗场</h2>
+      <section class="line">
+        <span>拆开 Mini LED</span
+        ><svg viewBox="0 0 62 32">
+          <path fill="none" stroke="#ffad50" stroke-width="3" d="M0 16H58M44 2l14 14-14 14" />
+        </svg>
+      </section>
+      <section class="chips"></section>
+    </div>
+    <canvas width="2000" height="1634"></canvas>
+  </main>
+  <script src="stack.js"></script>
+  <script>
+    const context = document.querySelector('canvas').getContext('2d');
+    context.scale(2000 / 1200, 1634 / 980);
+    draw(context, { angle: 0.51, open: 1, local: true, u: 480, v: 295, pattern: 0 });
+    for (let i = 0; i < 72; i++) {
+      const n = document.createElement('b');
+      if (i === 34 || i === 61) n.className = 'dark';
+      document.querySelector('.chips').append(n);
+    }
+  </script>
+</html>
