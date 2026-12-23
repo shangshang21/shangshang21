@@ -2,7 +2,7 @@
 
 我是尚尚，独立开发者。我和 AI 一起做实验，从一块屏幕的背光固件，到两个智能体的对局，再到风吹过圆柱时留下的涡旋。
 
-[流体模拟](https://shangshang21.github.io/shangshang21/)　／　[多智能体](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)　／　[硬件与固件](https://github.com/shangshang21/microglow-miniled)　／　[数据系统](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md)　／　[三维制作](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)　／　[影像](https://github.com/shangshang21/ai-video-ad-case-study)
+[流体模拟](https://shangshang21.github.io/shangshang21/)　／　[多智能体](https://shangshang21.github.io/shangshang21/arena/)　／　[硬件与固件](https://github.com/shangshang21/microglow-miniled)　／　[数据系统](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md)　／　[三维制作](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)　／　[影像](https://github.com/shangshang21/ai-video-ad-case-study)
 
 [![01 涡街 · 用朱红与青碧色的刻线呈现圆柱尾流。点击进入交互观察台](notes/wake/images/cover.jpg)](https://shangshang21.github.io/shangshang21/)
 
@@ -12,15 +12,13 @@
 
 [进入交互观察台](https://shangshang21.github.io/shangshang21/)　·　[四组实验与误差分析](https://github.com/shangshang21/shangshang21/tree/main/notes/wake)　·　[求解器源码](https://github.com/shangshang21/shangshang21/blob/main/notes/wake/wake.cpp)
 
-## 02　双机擂台 · 如果提前一回合开火呢？
+[![02 双机擂台 · 第 19 回合，青色 A 与红色 B 对峙，点开漫画封面进入复盘](notes/arena/cover.png)](https://shangshang21.github.io/shangshang21/arena/)
 
-两个 AI 通过各自的 MCP 接口，在同一张地图上行动。双方先锁定动作，裁判收到两份指令后，先处理移动，再同时结算射击。谁的网络更快，都拿不到先手。
+### 只改一条指令，能救下 B 吗？
 
-下面是一次 20 回合实战的最后两步。固定其余动作，把 B 第 19 回合的等待改成向右射击，结局就从 **A 获胜变成了平局**。
+两个 AI 通过各自的 MCP 接口在同一张地图上对战。第 19 回合开始前，B 只剩 1 点生命，A 正要走进它的射程。你可以替 B 改写这一步。其余指令全部锁定，由同一套 Python 裁判规则重算最后两回合。
 
-[![第 19 回合的局部地图，B 等待或向右射击的两种结局](media/turn19.svg)](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)
-
-[实验设计与结论](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)　·　[20 回合数据](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/rounds.csv)　·　[Python 复演脚本](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/replay.py)
+[进入双机擂台](https://shangshang21.github.io/shangshang21/arena/)　·　[裁判规则与九种推演](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)　·　[20 回合数据](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/rounds.csv)　·　[复演脚本](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/replay.py)
 
 ## 03　微光 · 让一块 Mini LED 屏重新显示黑夜
 

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 500" width="1440" height="500" role="img" aria-labelledby="title desc">
+<title id="title">双机擂台 · ROUND 19</title>
+<desc id="desc">青色尖盔与朱红重甲隔着第十九回合的数字相对。独立绘制的双色网点漫画插画。</desc>
+<defs>
+ <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(21)"><circle cx="5" cy="5" r="3.45" fill="#100f20"/></pattern>
+ <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V7" stroke="#110f1f" stroke-width="5"/></pattern>
+ <pattern id="white" width="8" height="8" patternUnits="userSpaceOnUse"><circle r="2.3" cx="4" cy="4" fill="#fff3ce"/></pattern>
+ <pattern id="vent" width="16" height="18" patternUnits="userSpaceOnUse" patternTransform="skewX(-15)"><path d="M0 0h10v18H0z" fill="#110e1f"/></pattern>
+ <linearGradient id="blue" x1=".3" y1="0" x2=".6" y2="1"><stop stop-color="#6dffe9"/><stop offset="1" stop-color="#1cb4da"/></linearGradient>
+ <linearGradient id="fire" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#ff834c"/><stop offset="1" stop-color="#f13841"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#fff19e"/><stop offset=".6" stop-color="#ffda44"/><stop offset="1" stop-color="#ff9c30"/></linearGradient>
+ <g id="lines" fill="#140e21">
+  <path d="M-10-9H343L509 112 292 8 437 101 200 14 493 183-8 51ZM0 196 438 221 36 217 487 255 0 246ZM-10 371 537 303 52 444 524 327 185 510H-10Z"/>
+  <path d="M0 74 450 166 0 87ZM0 279 495 264 0 295ZM238 510 550 344 287 510ZM311 510 515 381 367 510Z"/>
+  <path d="M0 97 415 166 0 133ZM98 510 514 352 130 510ZM0 342 401 296 0 386Z" fill="#fff0cf"/>
+ </g>
+ <g id="screw" stroke="#120f20" stroke-width="3"><circle r="9" fill="#fff0ce"/><path d="M-4 4l8-8"/></g>
+ <path id="digits" fill-rule="evenodd" d="M0 47 80 0H159V245H65V89L0 119ZM188 35 231 0H365L400 36V211L363 245H201V187H306V152H222L188 118ZM270 58V97H306V58Z"/>
+</defs>
+<!-- Misregistered ink, coarse screen and angular speed lines -->
+<path fill="#6beddf" d="M0 0h1440v500H0z"/>
+<path fill="#ff5145" d="M800 0h640v500H627z"/>
+<path fill="url(#dots)" opacity=".58" d="M0 0h1440v500H0z"/>
+<use href="#lines"/><use href="#lines" transform="translate(1440) scale(-1 1)"/>
+<path fill="#fff2cb" d="M405 0H990L916 112 1144 57 997 177 1312 169 946 279 1094 357 913 349 1061 500H334L495 396 303 449 489 301 188 248 551 240 353 80 550 143Z"/>
+<path fill="#ffca32" stroke="#141020" stroke-width="8" d="M470 -10 623 101 602 4 681 99 753 -30 774 67 954 -16 886 118 1098 79 960 201 1116 240 956 282 1030 388 871 333 1005 521 786 432 712 531 651 427 460 504 566 363 337 431 474 298 289 228 499 199 358 78 555 159Z"/>
+<path d="M565 0H900L839 108 996 145 879 264 1003 360 835 297 939 500H473L591 366 441 396 545 261 441 116 569 141Z" fill="url(#white)"/>
+<!-- A / swept fins and split visor -->
+<g stroke="#100e20" stroke-width="9" stroke-linejoin="miter" stroke-miterlimit="5">
+ <path fill="#100e20" d="M-23 352 92 268 218 263 288 412 445 470 479 524H-21Z"/>
+ <path fill="#234e77" d="M127 297 250 341 278 458 215 492 148 409 39 375Z"/>
+ <path fill="url(#mesh)" d="M139 332 259 383 273 459 177 418Z"/>
+ <path fill="#1a92b7" d="M245 349 297 371 363 434 328 455 290 422Z"/>
+ <path fill="#111122" d="M35 83 171 29 308 9 409 85 475 187 446 253 465 315 395 363 356 415 229 374 132 298 59 237Z"/>
+ <path fill="url(#blue)" d="M37 108 124 34 253 9 350 29 408 87 476 182 432 211 261 169 147 180 112 241 52 222Z"/>
+ <path fill="#fdf5d6" stroke="none" d="M61 94 131 42 251 17 342 36 383 78 307 44 154 69 78 117Z"/>
+ <path fill="#1a74ad" d="M27 159 132 82 212 99 244 154 153 182 93 256 57 223Z"/>
+ <path fill="url(#dots)" stroke="none" d="M49 142 148 88 218 135 172 175 82 236Z"/>
+ <path fill="#2b6a98" stroke-width="5" d="M228 86 321 54 401 96 458 175 429 189 344 103Z"/>
+ <path fill="#100e20" stroke="none" d="M272 92 350 110 415 170 282 122ZM314 122 378 166 326 144Z"/>
+ <path fill="#fff3d4" d="M87 -29 232 48 348 122 223 98Z"/>
+ <path fill="#51e4dc" d="M-35 -24 166 82 333 158 208 154 80 108Z"/>
+ <path fill="#182844" d="M-25 11 86 101 166 125 105 140 0 110Z"/>
+ <path fill="#046990" d="M168 201 211 178 309 233 289 282 248 290Z"/>
+ <path fill="#61ded7" d="M365 283 416 250 439 265 457 314 400 343Z"/>
+ <path fill="#fff4cd" stroke="none" d="M414 269 431 271 445 309 432 313Z"/>
+ <path fill="#153759" d="M176 257 260 245 324 294 397 310 403 355 359 411 236 371 123 297Z"/>
+ <path fill="url(#blue)" d="M177 255 252 251 297 310 353 339 324 364 206 330Z"/>
+ <path fill="url(#mesh)" stroke="none" d="M210 304 267 316 310 351 238 332Z"/>
+ <path fill="#82f6e3" d="M337 365 401 331 396 357 360 406 318 390Z"/>
+ <path fill="#fff6da" stroke="none" d="M374 362 392 350 358 396 348 391Z"/>
+ <path fill="#140f21" stroke="none" d="M273 318 307 331 327 347 305 340ZM303 363 247 324 266 349Z"/>
+ <g transform="translate(137 207) skewX(7)">
+  <path fill="#346594" d="M-88-33-38-91 54-66 96 18 49 83-42 55Z"/>
+  <path fill="url(#blue)" d="M-82-42-19-69 47-49 77 12 36 63-42 40Z"/>
+  <circle r="44" fill="#19253b"/><circle r="24" fill="#fff1c9"/>
+  <path fill="#100e20" d="M-9 1 9-8 10 7Z"/>
+ </g>
+ <path fill="#fff4d7" d="M244 161 441 211 422 229 301 198Z"/>
+ <path fill="#ffdc33" stroke="none" d="M247 185 317 215 422 235 379 262 309 250Z"/>
+ <path fill="#fffacf" stroke="none" d="M285 208 403 236 355 244 310 231Z"/>
+ <path fill="#1f4167" d="M-18 310 82 303 191 366 239 425 346 500H-18Z"/>
+ <path fill="url(#blue)" d="M-21 338 87 333 178 392 215 463 268 519H-21Z"/>
+ <path fill="#f7edcc" stroke="none" d="M-10 351 79 343 150 388 58 364-10 381Z"/>
+ <path fill="url(#dots)" stroke="none" d="M-16 420 143 382 200 464 223 505H-16Z"/>
+ <path fill="#110f22" d="M108 413 242 437 311 500H198Z"/>
+ <path fill="#f1e9cc" stroke="none" d="M64 393 103 391 145 479 118 477 109 458 76 460 71 478 43 483ZM86 413 80 439 101 438Z" fill-rule="evenodd"/>
+ <use href="#screw" x="218" y="284"/><use href="#screw" x="194" y="404"/>
+</g>
+<!-- B / cast armor and a single telescopic eye -->
+<g transform="translate(1440) scale(-1 1)" stroke="#100e20" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="5">
+ <path d="M-28 204 195 113 296 348 336 419 459 497 481 551H-30Z" fill="#110f20"/>
+ <path d="M84 293 241 260 311 395 270 451 152 479 46 428Z" fill="#88243b"/>
+ <path fill="url(#mesh)" d="M95 342 254 313 287 419 138 445Z"/>
+ <path fill="#ae2942" d="M-23 57 99 41 157 123 142 247-17 273Z"/>
+ <path fill="#ee433d" d="M52 94 137 24 290 14 374 52 445 144 447 206 420 311 382 372 271 394 178 348 96 229Z"/>
+ <path fill="url(#fire)" d="M62 81 179 9 325 29 402 78 459 158 458 189 212 160 77 189Z"/>
+ <path fill="#ffedbf" stroke="none" d="M127 57 185 17 319 36 385 79 283 51 183 45Z"/>
+ <path fill="#aa233c" d="M104 105 207 73 318 83 401 132 426 164 162 180Z"/>
+ <path fill="url(#dots)" stroke="none" d="M117 113 210 79 306 88 413 153 191 160Z"/>
+ <path fill="#140f20" d="M153 166 349 100 440 159 465 264 421 305 292 358 134 272Z"/>
+ <path fill="#6a223c" d="M111 210 252 190 263 291 190 342 97 285Z"/>
+ <path fill="#fd563c" d="M36 96 132 75 186 120 202 289 137 331 53 299 25 234Z"/>
+ <path fill="#f89e65" stroke="none" d="M44 103 126 85 159 110 81 120 42 168Z"/>
+ <path fill="#a72948" d="M51 184 97 137 158 142 172 237 137 279 68 245Z"/>
+ <path fill="url(#vent)" stroke-width="4" d="M67 191 95 155 150 160 155 220 134 253 81 230Z"/>
+ <path fill="#dc343c" d="M230 135 365 93 437 119 474 190 456 282 354 332 256 294 208 208Z"/>
+ <path fill="#711d39" d="M257 146 353 112 420 139 455 200 441 266 363 316 265 285 226 214Z"/>
+ <path fill="#150f20" d="M282 156 356 127 420 151 448 203 426 262 365 298 294 282 248 218Z"/>
+ <g transform="translate(360 215) rotate(-13) scale(.94 1)">
+  <circle r="84" fill="#1d1829" stroke="#f57d45" stroke-width="5" stroke-dasharray="11 7"/>
+  <circle r="71" fill="#ff5d25"/>
+  <circle r="57" fill="#ffcb37" stroke-width="6"/>
+  <circle r="41" fill="#fff1a1" stroke="#ff8d27" stroke-width="6"/>
+  <path d="M-19-31H12L25-9V23L5 37H-20Z" stroke="none" fill="#ffffdf"/>
+  <path d="M-48 4H-24M25 4H54M0-48V-19M0 21V46" stroke-width="3"/>
+ </g>
+ <path d="M179 267 287 300 344 350 420 301 458 317 407 407 337 433 239 403 184 369Z" fill="#e63d3f"/>
+ <path d="M220 308 260 319 325 365 316 394 222 368Z" fill="#8a223b"/>
+ <path d="M239 328 298 365M247 353 271 367" fill="none"/>
+ <path fill="#ff9450" d="M349 352 426 299 471 301 425 367 377 396Z"/>
+ <path fill="#fff1cf" stroke="none" d="M383 341 425 308 457 306 413 342Z"/>
+ <path fill="#ff7147" d="M170 69 244 41 402 65 475 120 456 150 384 121 285 131Z"/>
+ <path d="M169 65 235 52 390 72 460 115 382 90 193 78Z" fill="#ffecab" stroke="none"/>
+ <path fill="#ff854f" d="M-19 317 65 293 194 330 262 409 330 506H-12Z"/>
+ <path fill="#e6303f" d="M-31 355 47 330 170 357 223 443 298 521H-25Z"/>
+ <path fill="url(#dots)" stroke="none" d="M-14 453 49 370 179 403 280 515H-14Z"/>
+ <path fill="#211626" d="M137 497 207 417 269 401 307 430 256 500Z"/>
+ <path fill="#feefd0" stroke="none" transform="translate(136 381) skewX(16) scale(-1 1)" fill-rule="evenodd" d="M0 0H63L86 15V38L75 47 88 55V78L73 94H0ZM25 21V38H57V21ZM25 56V74H60V56Z"/>
+ <use href="#screw" x="130" y="302"/><use href="#screw" x="273" y="96"/><use href="#screw" x="174" y="385"/>
+</g>
+<!-- Broken rays cross the eye line. Letter outlines are built as paths. -->
+<path fill="#fff5c8" d="M346 236 573 246 361 251 287 244ZM1091 207 895 191 1059 215 1170 220Z"/>
+<path fill="#151023" d="M371-4 571 91 508 2 672 94 686 0 752 79 855 5 796 86 1018-15 913 87 1088 46 917 163 1012 168 885 250 1023 340 920 327 1075 464 838 375 910 502 758 420 678 508 684 405 535 518 557 400 352 524 483 378 319 434 510 315 462 299 560 189 371 129 506 150Z"/>
+<path fill="url(#white)" opacity=".38" d="M477 67 702 116 971 56 814 221 925 403 736 370 513 452 566 233Z"/>
+<g transform="translate(550 109) rotate(-6) skewX(-15)">
+ <use href="#digits" transform="translate(-6 25)" fill="#ff512d" stroke="#110f20" stroke-width="22"/>
+ <use href="#digits" transform="translate(-6 21)" fill="#fa6134" stroke="#110f20" stroke-width="7"/>
+ <use href="#digits" fill="url(#gold)" stroke="#100e1e" stroke-width="13"/>
+ <path fill="#fff7dc" d="M8 53 83 8H148L92 20 8 73ZM199 38 237 8H356L260 20 199 67Z"/>
+</g>
+<g transform="translate(726 49) rotate(-6) skewX(-13)">
+ <path d="M-143-27H143L131 20H-151Z" fill="#110f1e"/>
+ <!-- Lettering on the black slug -->
+ <g transform="translate(-108 -20) scale(1.15 .93)" fill="#fff3d5" fill-rule="evenodd">
+  <path d="M0 0H26L32 6V22L25 26 34 40H21L13 27H11V40H0ZM11 9V18H20V9Z"/>
+  <path transform="translate(39)" d="M6 0H28L34 6V34L28 40H6L0 34V6ZM12 9V31H22V9Z"/>
+  <path transform="translate(79)" d="M0 0H12V30H22V0H34V34L28 40H6L0 34Z"/>
+  <path transform="translate(119)" d="M0 0H12L23 20V0H34V40H22L11 20V40H0Z"/>
+  <path transform="translate(159)" d="M0 0H26L34 8V32L26 40H0ZM12 10V30H22V10Z"/>
+ </g>
+</g>
+<g transform="translate(692 413) rotate(-6) skewX(-13)">
+ <path fill="#ff5437" stroke="#100e20" stroke-width="9" d="M-224-37H236L211 59H-249Z"/>
+ <path fill="#fff3cd" stroke="#100e20" stroke-width="8" d="M-215-46H244L220 43H-239Z"/>
+ <text x="-38" y="24" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,system-ui,sans-serif" font-size="69" font-weight="950" stroke="#110f20" stroke-width="2.9" letter-spacing="5" text-anchor="middle" fill="#110f20">双机擂台</text>
+ <path d="M136-29 192-1 136 27Z" fill="#e53d30" stroke="#100e20" stroke-width="5"/>
+</g>
+</svg>
