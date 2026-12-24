@@ -4,7 +4,7 @@
 
 <a href="https://shangshang21.github.io/another-you/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/01-films-w.svg"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/01-films.svg" width="100%" alt="掉进别的宇宙，我会是谁？九部短片里同一个戴眼镜的人，星星掉进哪一条，那一条就张开。"></picture></a>
 
-**另一个你**　九部短片，九种画法，同一个人。画面用代码画，配乐用代码写，加起来六分半钟。
+**另一个你**　十五部短片，十五种画法，同一个人。画面用代码画，配乐用代码写，加起来十一分半钟。
 
 [看片，记得开声音](https://shangshang21.github.io/another-you/)　·　[每种画法是怎么来的](https://github.com/shangshang21/another-you#readme)
 
