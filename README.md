@@ -26,6 +26,12 @@
 
 [拖动分界线，看两种尾流](https://shangshang21.github.io/shangshang21/)　·　[求解器源码](https://github.com/shangshang21/shangshang21/blob/main/notes/wake/wake.cpp)　·　[误差有多大](https://github.com/shangshang21/shangshang21/tree/main/notes/wake)　·　[墨线怎么算的](https://github.com/shangshang21/shangshang21/blob/main/scroll/src/streak.py)
 
+<a href="https://shangshang21.github.io/no-way-back/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/07-hole-w.webp"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/07-hole.webp" width="100%" alt="翻不回来：标题四个字被黑洞的引力掰弯，镜头越掉越近，过了那条线，写着：你往上翻了三次，还是在往下。"></picture></a>
+
+**翻不回来**　往下翻，就是往黑洞里掉。过了那条线，再往上翻也没用，它只替你数着翻了几次。光怎么弯、星星在哪儿、你的表和远处的表差多少，都是打开网页那一刻现算的。
+
+[掉进去](https://shangshang21.github.io/no-way-back/)　·　[怎么算得动的](https://github.com/shangshang21/no-way-back#readme)　·　[哪些没有算](https://github.com/shangshang21/no-way-back#没有算的)
+
 <a href="https://shangshang21.github.io/shangshang21/arena/"><img src="notes/arena/cover.png" width="100%" alt="双机擂台第 19 回合，青色 A 与红色 B 对峙。"></a>
 
 **只改一条指令，能救下 B 吗？**　两个 AI 各自通过 MCP 接口，在同一张地图上对战。第 19 回合，B 只剩 1 点生命，A 正要走进它的射程。你来替 B 改这一步，裁判规则会重算最后两回合。
@@ -63,4 +69,4 @@
 | [Hotdesk](https://github.com/shangshang21/hotdesk) | 在本地整理素材、转写、配音、混音，也能让 AI 来操作 |
 | [Echo](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md) | 学习调度手记：网断了，同一条评分怎么才不会算两次 |
 
-<sub>短片、网页、太阳那一格、月见湖、拼布月夜和这幅长卷与 Claude 一起做，尾流求解器、擂台和微光的复盘页与 OpenAI Codex 一起做。月见湖里人物和摆设的原稿是 GPT 画的，长卷里其余的图都是代码画的，<a href="https://github.com/shangshang21/shangshang21/tree/main/scroll/src">画法在这儿</a>。</sub>
+<sub>短片、网页、太阳那一格、黑洞、月见湖、拼布月夜和这幅长卷与 Claude 一起做，尾流求解器、擂台和微光的复盘页与 OpenAI Codex 一起做。月见湖里人物和摆设的原稿是 GPT 画的，长卷里其余的图都是代码画的，<a href="https://github.com/shangshang21/shangshang21/tree/main/scroll/src">画法在这儿</a>。</sub>

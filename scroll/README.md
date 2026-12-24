@@ -28,6 +28,10 @@
 
 `06-dot.webp` 和 `06-dot-w.webp` 录自[那一点是太阳](https://github.com/shangshang21/that-dot)的真实画面，按时间一帧一帧截下来，没有补画。竖版给手机，横版给电脑。
 
+## 黑洞那一格
+
+`07-hole.webp` 和 `07-hole-w.webp` 录自[翻不回来](https://github.com/shangshang21/no-way-back)的真实画面。过线以后真实要走 28.4 秒，录的时候压到了 4 秒多。
+
 ## 自己画一遍
 
 ```sh
