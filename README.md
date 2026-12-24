@@ -1,47 +1,55 @@
-<img src="media/ink.jpg" width="100%" alt="SHANGSHANG · 独立开发者，山水与三维网格">
+<picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/00-name-w.svg"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/00-name.svg" width="100%" alt="尚尚，独立开发者。名字掉了一个点，往下翻，看它掉去哪儿了。"></picture>
 
-我是尚尚，独立开发者。我和 AI 一起做实验，从一块屏幕的背光固件，到两个智能体的对局，再到风吹过圆柱时留下的涡旋。
+我定方向、挑画面、做验收，和 AI 一起把东西做出来。下面每一格是一个不同的领域，点图就能进去，源码都在旁边。
 
-[流体模拟](https://shangshang21.github.io/shangshang21/)　／　[多智能体](https://shangshang21.github.io/shangshang21/arena/)　／　[硬件与固件](https://shangshang21.github.io/shangshang21/microglow/)　／　[数据系统](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md)　／　[三维制作](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)　／　[影像](https://github.com/shangshang21/ai-video-ad-case-study)
+<a href="https://shangshang21.github.io/another-you/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/01-films-w.svg"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/01-films.svg" width="100%" alt="掉进别的宇宙，我会是谁？九部短片里同一个戴眼镜的人，星星掉进哪一条，那一条就张开。"></picture></a>
 
-[![01 涡街 · 用朱红与青碧色的刻线呈现圆柱尾流。点击进入交互观察台](notes/wake/images/cover.jpg)](https://shangshang21.github.io/shangshang21/)
+**另一个你**　九部短片，九种画法，同一个人。画面用代码画，配乐用代码写，加起来六分半钟。
 
-### 风速恒定，为什么尾流会有节拍？
+[看片，记得开声音](https://shangshang21.github.io/another-you/)　·　[每种画法是怎么来的](https://github.com/shangshang21/another-you#readme)
 
-我用 C++ 模拟了风吹过圆柱的过程。只改变黏度，轻推一下尾流，一组慢慢恢复平静，另一组却开始有节奏地左右摆动。青红色的刻线取自同一帧模拟。点开封面，在「对照」里拖动分界线，看两种尾流如何分岔。
+<a href="https://shangshang21.github.io/one-day-atelier/pages/rain/dist.html"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/02-pages-w.svg"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/02-pages.svg" width="100%" alt="一个字，能下几种天气？雨字头像屋檐，底下的零件换一次，天气就换一次。"></picture></a>
 
-[进入交互观察台](https://shangshang21.github.io/shangshang21/)　·　[四组实验与误差分析](https://github.com/shangshang21/shangshang21/tree/main/notes/wake)　·　[求解器源码](https://github.com/shangshang21/shangshang21/blob/main/notes/wake/wake.cpp)
+**一天的作坊**　这片屋檐来自网页《雨》：没有插图，全靠字撑着，雨点能戳，雾能用手擦。同一天还做了另外九件，有一家不存在的唱片店，也有一座声音晚一天到的小镇。
 
-[![02 双机擂台 · 第 19 回合，青色 A 与红色 B 对峙，点开漫画封面进入复盘](notes/arena/cover.png)](https://shangshang21.github.io/shangshang21/arena/)
+[玩《雨》](https://shangshang21.github.io/one-day-atelier/pages/rain/dist.html)　·　[十件都在这儿](https://shangshang21.github.io/one-day-atelier/)　·　[源码和思路](https://github.com/shangshang21/one-day-atelier#readme)
 
-### 只改一条指令，能救下 B 吗？
+<a href="https://shangshang21.github.io/shangshang21/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/03-wake-w.svg"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/03-wake.svg" width="100%" alt="风一直没变，尾巴为什么会摆？星星身后的青色和朱红色墨线交替卷成漩涡。"></picture></a>
 
-两个 AI 通过各自的 MCP 接口在同一张地图上对战。第 19 回合开始前，B 只剩 1 点生命，A 正要走进它的射程。你可以替 B 改写这一步。其余指令全部锁定，由同一套 Python 裁判规则重算最后两回合。
+**圆柱尾流**　一百多行 C++，算出风吹过圆柱后的漩涡。上面的墨线没有一根是手画的，都从流场数据里推出来。把黏度调大，尾巴就安静了。
 
-[进入双机擂台](https://shangshang21.github.io/shangshang21/arena/)　·　[裁判规则与九种推演](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)　·　[20 回合数据](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/rounds.csv)　·　[复演脚本](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/replay.py)
+[拖动分界线，看两种尾流](https://shangshang21.github.io/shangshang21/)　·　[求解器源码](https://github.com/shangshang21/shangshang21/blob/main/notes/wake/wake.cpp)　·　[误差有多大](https://github.com/shangshang21/shangshang21/tree/main/notes/wake)　·　[墨线怎么算的](https://github.com/shangshang21/shangshang21/blob/main/scroll/src/streak.py)
 
-[![03 微光 · 拆开 Mini LED 看日食。拖动亮区，观察背光阵列如何响应](notes/microglow/cover.jpg)](https://shangshang21.github.io/shangshang21/microglow/)
+<a href="https://shangshang21.github.io/shangshang21/arena/"><img src="notes/arena/cover.png" width="100%" alt="双机擂台第 19 回合，青色 A 与红色 B 对峙。"></a>
 
-### 一块 400 元的屏幕，为什么亮得起来却暗不下去？
+**只改一条指令，能救下 B 吗？**　两个 AI 各自通过 MCP 接口，在同一张地图上对战。第 19 回合，B 只剩 1 点生命，A 正要走进它的射程。你来替 B 改这一步，裁判规则会重算最后两回合。
 
-黑底总泛紫。我沿着驱动板查到面板的背光接口，给启动流程补上了 72 字节的初始化代码。断电重启后，亮块周围的黑底终于暗了下来。电脑端的分区开关仍然没有可见效果，我在公开版里停用了它。
+[进入双机擂台](https://shangshang21.github.io/shangshang21/arena/)　·　[规则与九种推演](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)　·　[20 回合数据](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/rounds.csv)
 
-[拆开背光看原理](https://shangshang21.github.io/shangshang21/microglow/)　·　[实拍与排查记录](https://github.com/shangshang21/microglow-miniled)　·　[固件技术说明](https://github.com/shangshang21/microglow-miniled/blob/main/docs/技术说明.md)　·　[Windows 控制面板](https://github.com/shangshang21/microglow-miniled/tree/main/apps)
+<a href="https://shangshang21.github.io/shangshang21/microglow/"><img src="notes/microglow/cover.jpg" width="100%" alt="拆开的 Mini LED 屏幕，背光阵列上有一轮日食。"></a>
 
-## 04　工具与数据 · 一次操作应该算几次？
+**400 元的屏幕，为什么亮得起来却暗不下去？**　黑底总泛紫。我沿着驱动板查到面板的背光接口，给启动流程补上 72 字节的初始化代码。断电重启后，亮块周围的黑底终于暗了。
 
-**[Echo · 学习调度与数据一致性](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md)**　网络中断后，同一条评分可能被提交两次。服务端先按事件编号去重，再推进复习计划。展示、重试和统计都围绕真实保存的记录来设计。
+[拆开背光看原理](https://shangshang21.github.io/shangshang21/microglow/)　·　[实拍与排查记录](https://github.com/shangshang21/microglow-miniled)　·　[固件技术说明](https://github.com/shangshang21/microglow-miniled/blob/main/docs/技术说明.md)
 
-**[Hotdesk · 本地内容工作台](https://github.com/shangshang21/hotdesk)**　把素材整理、语音分离、转写、配音和混音串成制作流程。操作者可以在双语对照表里改一句台词，也可以让 AI 通过 [MCP 接口](https://github.com/shangshang21/hotdesk/blob/main/src/mcp.mjs) 调用工具。
+<a href="https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md"><img src="media/iterations.jpg" width="100%" alt="拼布月夜里同一栋房子，左边是程序拼的，右边是 Blender 建模加烘焙灯光。"></a>
 
-## 05　三维与影像 · 从针脚到镜头
+**怎么把一栋房子做得像缝出来的？**　左边是程序拼的，右边换成 Blender 建模，再把灯光烘进贴图。墙上每块毛毡石的边缘都有立体针脚，浏览器里实时渲染。
 
-[![拼布月夜中同一栋房子在两轮制作中的同机位对照](media/iterations.jpg)](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)
+[制作手记](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)
 
-**[拼布月夜](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)**　左列是程序搭的屋子，右列是换用 Blender 建模、烘焙灯光后的同机位画面。墙上每块毛毡石边缘都有立体针脚，最终场景用 Three.js 实时渲染。
+那一点还在往下掉，下一格正在画。
 
-**[NOCTELLE · Wear the Night](https://github.com/shangshang21/ai-video-ad-case-study)**　虚构品牌的 36 秒广告，13 个镜头，6 版剪辑。我负责定方向、选镜头与验收。Claude 参与分镜和制作，Codex 做了[另两版剪辑](https://github.com/shangshang21/ai-video-ad-case-study/tree/main/codex)。同一批素材，换个切点，节奏就变了。
+### 还有这些
 
----
+| | |
+|---|---|
+| [动效图鉴](https://shangshang21.github.io/motion-field-guide/) | 在网页上亲手触发、调速和对比动效，查到名字和做法 |
+| [Black Box](https://shangshang21.github.io/black-box/v2/) | 互动推理，所有线索都指向一个没有名字的人 |
+| [风也温柔](https://shangshang21.github.io/feng-ye-wen-rou/) | 用代码画画、配乐的短片 |
+| [把夜晚留一盏灯](https://shangshang21.github.io/leave-a-light-on/) | 40 秒代码动画，雨夜、小猫、两杯热茶 |
+| [NOCTELLE](https://github.com/shangshang21/ai-video-ad-case-study) | 虚构口红品牌的 36 秒广告，每一版怎么改都记着 |
+| [Hotdesk](https://github.com/shangshang21/hotdesk) | 在本地整理素材、转写、配音、混音，也能让 AI 来操作 |
+| [Echo](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md) | 学习调度手记：网断了，同一条评分怎么才不会算两次 |
 
-**可直接体验**　[动效图鉴 · 43 个实验](https://shangshang21.github.io/motion-field-guide/)　／　[Black Box · 互动推理](https://shangshang21.github.io/black-box/v2/)　／　[把夜晚留一盏灯 · 代码动画](https://shangshang21.github.io/leave-a-light-on/)　／　[风也温柔 · 短片集](https://shangshang21.github.io/feng-ye-wen-rou/)
+<sub>短片、网页和这幅长卷与 Claude 一起做，尾流求解器、擂台和微光的复盘页与 OpenAI Codex 一起做。长卷里的每张图都是代码画的，<a href="https://github.com/shangshang21/shangshang21/tree/main/scroll/src">画法在这儿</a>。</sub>
