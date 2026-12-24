@@ -8,6 +8,12 @@
 
 [看片，记得开声音](https://shangshang21.github.io/another-you/)　·　[每种画法是怎么来的](https://github.com/shangshang21/another-you#readme)
 
+<a href="https://shangshang21.github.io/that-dot/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/06-dot-w.webp"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/06-dot.webp" width="100%" alt="尚字少了右上一点。镜头从太阳表面一路退到 48.7 光年外，十一颗星慢慢排成这个字，太阳正好是缺的那一点。"></picture></a>
+
+**那一点是太阳**　从地球看，十一颗星连起来是一团乱线。退到 48.7 光年外回头望，它们排成一个「尚」，缺的那一点，是太阳。位置全部来自真实星表，一颗都没挪过。换成你的字，网页会当场再找一遍。
+
+[往下滑，往远处退](https://shangshang21.github.io/that-dot/)　·　[求解器和误差](https://github.com/shangshang21/that-dot#readme)
+
 <a href="https://shangshang21.github.io/one-day-atelier/pages/rain/dist.html"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/02-pages-w.svg"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/02-pages.svg" width="100%" alt="一个字，能下几种天气？雨字头像屋檐，底下的零件换一次，天气就换一次。"></picture></a>
 
 **一天的作坊**　这片屋檐来自网页《雨》：没有插图，全靠字撑着，雨点能戳，雾能用手擦。同一天还做了另外九件，有一家不存在的唱片店，也有一座声音晚一天到的小镇。
@@ -57,4 +63,4 @@
 | [Hotdesk](https://github.com/shangshang21/hotdesk) | 在本地整理素材、转写、配音、混音，也能让 AI 来操作 |
 | [Echo](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md) | 学习调度手记：网断了，同一条评分怎么才不会算两次 |
 
-<sub>短片、网页、月见湖、拼布月夜和这幅长卷与 Claude 一起做，尾流求解器、擂台和微光的复盘页与 OpenAI Codex 一起做。月见湖里人物和摆设的原稿是 GPT 画的，长卷里其余的图都是代码画的，<a href="https://github.com/shangshang21/shangshang21/tree/main/scroll/src">画法在这儿</a>。</sub>
+<sub>短片、网页、太阳那一格、月见湖、拼布月夜和这幅长卷与 Claude 一起做，尾流求解器、擂台和微光的复盘页与 OpenAI Codex 一起做。月见湖里人物和摆设的原稿是 GPT 画的，长卷里其余的图都是代码画的，<a href="https://github.com/shangshang21/shangshang21/tree/main/scroll/src">画法在这儿</a>。</sub>
