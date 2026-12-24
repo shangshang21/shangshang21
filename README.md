@@ -66,7 +66,6 @@
 
 | | |
 |---|---|
-| [雨停在五十九秒](https://shangshang21.github.io/the-fifty-ninth-second/dist/) | 三五分钟的网页视觉小说，雨停在半空，可以伸手拨开 |
 | [动效图鉴](https://shangshang21.github.io/motion-field-guide/) | 在网页上亲手触发、调速和对比动效，查到名字和做法 |
 | [Black Box](https://shangshang21.github.io/black-box/v2/) | 互动推理，所有线索都指向一个没有名字的人 |
 | [风也温柔](https://shangshang21.github.io/feng-ye-wen-rou/) | 用代码画画、配乐的短片 |
