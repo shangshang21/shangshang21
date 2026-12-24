@@ -11,6 +11,7 @@
 | 开场 | [00-name](00-name.svg) | [00-name-w](00-name-w.svg) | 从字体里拆出「尚」的那一点，掉落走的是抛物线 |
 | 九个宇宙 | [01-films](01-films.svg) | [01-films-w](01-films-w.svg) | 九帧画面叠在一起，移动的只有每一条的位置；星星在每一条里都有自己的画法，所以掉过边界时会一半一半 |
 | 五种天气 | [02-pages](02-pages.svg) | [02-pages-w](02-pages-w.svg) | 雨字头不动，只换下半个字，笔画从最细描到最粗 |
+| 小村 | [04-village](04-village.svg) | [04-village-w](04-village-w.svg) | [拼布月夜](https://github.com/shangshang21/moon-diorama)在同一个机位渲染两张，一张没亮灯，一张亮着，中间用一圈软边的光推开 |
 | 尾流 | [03-wake](03-wake.svg) | [03-wake-w](03-wake-w.svg) | 见下 |
 
 ## 尾流的墨线

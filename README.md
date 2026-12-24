@@ -24,7 +24,7 @@
 
 **只改一条指令，能救下 B 吗？**　两个 AI 各自通过 MCP 接口，在同一张地图上对战。第 19 回合，B 只剩 1 点生命，A 正要走进它的射程。你来替 B 改这一步，裁判规则会重算最后两回合。
 
-[进入双机擂台](https://shangshang21.github.io/shangshang21/arena/)　·　[规则与九种推演](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)　·　[20 回合数据](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/rounds.csv)
+[进入双机擂台](https://shangshang21.github.io/shangshang21/arena/)　·　[让你的两个 AI 打一场](https://github.com/shangshang21/robot-arena)　·　[规则与九种推演](https://github.com/shangshang21/shangshang21/tree/main/notes/arena)　·　[20 回合数据](https://github.com/shangshang21/shangshang21/blob/main/notes/arena/rounds.csv)
 
 <a href="https://shangshang21.github.io/shangshang21/microglow/"><img src="notes/microglow/cover.jpg" width="100%" alt="拆开的 Mini LED 屏幕，背光阵列上有一轮日食。"></a>
 
@@ -32,18 +32,23 @@
 
 [拆开背光看原理](https://shangshang21.github.io/shangshang21/microglow/)　·　[实拍与排查记录](https://github.com/shangshang21/microglow-miniled)　·　[固件技术说明](https://github.com/shangshang21/microglow-miniled/blob/main/docs/技术说明.md)
 
-<a href="https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md"><img src="media/iterations.jpg" width="100%" alt="拼布月夜里同一栋房子，左边是程序拼的，右边是 Blender 建模加烘焙灯光。"></a>
+<a href="https://shangshang21.github.io/moon-lake/play/"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/moon-lake.webp" width="100%" alt="夜里的湖边，两个人走到长椅坐下，月光一条一条铺在水上。"></a>
 
-**怎么把一栋房子做得像缝出来的？**　左边是程序拼的，右边换成 Blender 建模，再把灯光烘进贴图。墙上每块毛毡石的边缘都有立体针脚，浏览器里实时渲染。
+**月见湖**　走到长椅，坐下，看月亮在水里碎成一条路。画面是 640×360 的真像素，树、水、人和两首小曲都由代码生成。种菜和钓鱼也有，不急。
 
-[制作手记](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)
+[在浏览器里走进去](https://shangshang21.github.io/moon-lake/play/)　·　[怎么画的](https://github.com/shangshang21/moon-lake#readme)
 
-那一点还在往下掉，下一格正在画。
+<a href="https://shangshang21.github.io/moon-diorama/dist/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/04-village-w.svg"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/04-village.svg" width="100%" alt="两个人，提着一颗星回家。星星掉进灯笼，整座布艺小村亮了起来，两个布偶牵着手往家走，小狗跟在旁边。"></picture></a>
+
+**拼布月夜**　名字上掉的那一点，在这儿被捡到了。这座村子在浏览器里实时渲染，能拖着转，点一下，附近的萤火虫会被吹散。毛毡石的边缘、毛衣的麻花、栈桥上的线脚，都是立体的。
+
+[走进村子](https://shangshang21.github.io/moon-diorama/dist/)　·　[十一轮是怎么改的](https://github.com/shangshang21/moon-diorama#readme)　·　[制作手记](https://github.com/shangshang21/shangshang21/blob/main/notes/moon.md)
 
 ### 还有这些
 
 | | |
 |---|---|
+| [雨停在五十九秒](https://shangshang21.github.io/the-fifty-ninth-second/dist/) | 三五分钟的网页视觉小说，雨停在半空，可以伸手拨开 |
 | [动效图鉴](https://shangshang21.github.io/motion-field-guide/) | 在网页上亲手触发、调速和对比动效，查到名字和做法 |
 | [Black Box](https://shangshang21.github.io/black-box/v2/) | 互动推理，所有线索都指向一个没有名字的人 |
 | [风也温柔](https://shangshang21.github.io/feng-ye-wen-rou/) | 用代码画画、配乐的短片 |
@@ -52,4 +57,4 @@
 | [Hotdesk](https://github.com/shangshang21/hotdesk) | 在本地整理素材、转写、配音、混音，也能让 AI 来操作 |
 | [Echo](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md) | 学习调度手记：网断了，同一条评分怎么才不会算两次 |
 
-<sub>短片、网页和这幅长卷与 Claude 一起做，尾流求解器、擂台和微光的复盘页与 OpenAI Codex 一起做。长卷里的每张图都是代码画的，<a href="https://github.com/shangshang21/shangshang21/tree/main/scroll/src">画法在这儿</a>。</sub>
+<sub>短片、网页、月见湖、拼布月夜和这幅长卷与 Claude 一起做，尾流求解器、擂台和微光的复盘页与 OpenAI Codex 一起做。长卷里的每张图都是代码画的，<a href="https://github.com/shangshang21/shangshang21/tree/main/scroll/src">画法在这儿</a>。</sub>
