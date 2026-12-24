@@ -43,7 +43,7 @@ for i in range(36):
     r=70+i*41+random.uniform(-8,8); c=2*3.14159*r; k=random.randint(2,4); ds=[]
     for _ in range(k): a=random.uniform(.04,.16)*c; ds+=[a,max(20,c/k-a)]
     arcs+=f'<circle r="{r:.0f}" stroke-dasharray="{" ".join(n(v) for v in ds)}" stroke-dashoffset="{random.uniform(0,c):.0f}" opacity="{random.uniform(.12,.42):.2f}"/>'
-css=kf('d',T,D)+kf('do',T,dotop)+kf('s',T,star)+kf('tl',T,tl)+kf('ho',T,[(0,'opacity:0'),(2.7,'opacity:0'),(3.1,'opacity:1'),(T-0.90,'opacity:1'),(8.5,'opacity:0')])\
+css=kf('d',T,D)+kf('do',T,dotop)+kf('s',T,star)+kf('tl',T,tl)+kf('ho',T,[(0,'opacity:0'),(2.7,'opacity:0'),(3.1,'opacity:1'),(T-0.90,'opacity:1'),(T-0.50,'opacity:0')])\
 +kf('nb',T,[(0,tr(0,0)),(T-0.90,tr(-10,-430,0,.2)+';opacity:0','ease-in'),(T-0.84,tr(-10,-430,0,1)+';opacity:1',FALL),(T-0.45,tr(0,0,0,1)+';opacity:1'),(T,tr(0,0,0,1)+';opacity:1')])\
 +kf('k',T,[(0,tr(0,0)),(T-0.46,tr(0,0),'ease-out'),(T-0.38,tr(0,12),'ease-out'),(T-0.26,tr(0,-6),'ease-in-out'),(T-0.14,tr(0,0)),(T,tr(0,0))])\
 +'@keyframes sp{to{transform:rotate(-360deg)}}.sp{animation:sp 420s linear infinite}@keyframes tw{0%,100%{opacity:.9}50%{opacity:.25}}@keyframes ar{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}'\
