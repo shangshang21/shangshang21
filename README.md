@@ -32,9 +32,9 @@
 
 [拆开背光看原理](https://shangshang21.github.io/shangshang21/microglow/)　·　[实拍与排查记录](https://github.com/shangshang21/microglow-miniled)　·　[固件技术说明](https://github.com/shangshang21/microglow-miniled/blob/main/docs/技术说明.md)
 
-<a href="https://shangshang21.github.io/moon-lake/play/"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/moon-lake.webp" width="100%" alt="夜里的湖边，两个人走到长椅坐下，月光一条一条铺在水上。"></a>
+<a href="https://shangshang21.github.io/moon-lake/play/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/05-lake-w.webp"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/05-lake.webp" width="100%" alt="像素小村的夜晚：两个人坐在湖边长椅上看月亮，小屋的窗亮着，炉火前她把头靠过来。"></picture></a>
 
-**月见湖**　走到长椅，坐下，看月亮在水里碎成一条路。画面是 640×360 的真像素，树、水、人和两首小曲都由代码生成。种菜和钓鱼也有，不急。
+**月见湖**　走到长椅，坐下，水里的月亮会跟着你挪。画面全是真像素：人和草木由图像模型起稿，再用脚本还原到格子上；水面、月光、灯火都是实时算的，两首小曲由代码合成。种菜和钓鱼也有，不急。
 
 [在浏览器里走进去](https://shangshang21.github.io/moon-lake/play/)　·　[怎么画的](https://github.com/shangshang21/moon-lake#readme)
 
@@ -57,4 +57,4 @@
 | [Hotdesk](https://github.com/shangshang21/hotdesk) | 在本地整理素材、转写、配音、混音，也能让 AI 来操作 |
 | [Echo](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md) | 学习调度手记：网断了，同一条评分怎么才不会算两次 |
 
-<sub>短片、网页、月见湖、拼布月夜和这幅长卷与 Claude 一起做，尾流求解器、擂台和微光的复盘页与 OpenAI Codex 一起做。长卷里的每张图都是代码画的，<a href="https://github.com/shangshang21/shangshang21/tree/main/scroll/src">画法在这儿</a>。</sub>
+<sub>短片、网页、月见湖、拼布月夜和这幅长卷与 Claude 一起做，尾流求解器、擂台和微光的复盘页与 OpenAI Codex 一起做。月见湖里人物和摆设的原稿是 GPT 画的，长卷里其余的图都是代码画的，<a href="https://github.com/shangshang21/shangshang21/tree/main/scroll/src">画法在这儿</a>。</sub>
