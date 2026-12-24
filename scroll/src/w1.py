@@ -52,6 +52,7 @@ q1=[('ma','掉',124),('hei','进',106),('pixel','别',114),('kai','的',106),('n
 r='';x=48
 for f,c,z in q1: d,w=glyph(f,c,x,130,z); r+=f'<path d="{d}"/>'; x+=w+(-30 if c=='，' else 7)
 css+=kf('h',T,[(t,tr(WD-sr(t),sy(t),t*120),'linear') for t in ts if sy(t)<HD+160])
-css+=f'.a{{animation-duration:{T:.2f}s;animation-iteration-count:infinite;animation-fill-mode:both}}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.x{{opacity:0}}'+''.join(f'g[style*="name:b{i}"]{{transform:translateX({-C*i}px)}}' for i in range(1,N))+'}'
+DL=float(open('tout_w.txt').read())+.15   # 和第零格同一个节拍：星星从名字里掉出去，这一格才开始
+css+=f'.a{{animation-duration:{T:.2f}s;animation-delay:{DL:.2f}s;animation-iteration-count:infinite;animation-fill-mode:both}}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.x{{opacity:0}}'+''.join(f'g[style*="name:b{i}"]{{transform:translateX({-C*i}px)}}' for i in range(1,N))+'}'
 body=f'<rect width="{WD}" height="{H}" fill="#f3e9d2"/><g fill="#14110d">{r}</g><g class="a x" style="animation-name:h"><path d="{star4(62,.2)}" fill="#ffc53d" stroke="#14110d" stroke-width="7" stroke-linejoin="round"/></g><g transform="translate({WD} {HD})">{body}</g>'
 svg('01-films-w',H,'掉进别的宇宙，我会是谁？','九条竖幅从右往左排，是九部短片里同一个戴眼镜的人：水墨、橡皮管动画、像素、剪纸、霓虹、构成主义、包豪斯、浮世绘、立体主义。星星掉进哪一条，那一条就张开，星星也换成那一条的画法。',css,body,defs,W=WD)

@@ -81,7 +81,8 @@ def line(q,x,y):
     return r
 head=f'<g fill="#14110d">{line(q1,34,122)}{line(q2,34,232)}</g>'
 css+=kf('h',T,[(t,tr(sx(t),s(t),t*120),'linear') for t in ts if s(t)<HD+160])
-css+=f'.a{{animation-duration:{T:.2f}s;animation-iteration-count:infinite;animation-fill-mode:both}}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.x{{opacity:0}}'+''.join(f'g[style*="name:b{i}"]{{transform:translateY({HD+C*i}px)}}' for i in range(1,N))+'}'
+DL=float(open('tout_p.txt').read())+.15   # 和第零格同一个节拍：星星从名字里掉出去，这一格才开始
+css+=f'.a{{animation-duration:{T:.2f}s;animation-delay:{DL:.2f}s;animation-iteration-count:infinite;animation-fill-mode:both}}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.x{{opacity:0}}'+''.join(f'g[style*="name:b{i}"]{{transform:translateY({HD+C*i}px)}}' for i in range(1,N))+'}'
 body=f'<rect width="1000" height="{H}" fill="#f3e9d2"/>{head}<g class="a x" style="animation-name:h"><path d="{star4(62,.2)}" fill="#ffc53d" stroke="#14110d" stroke-width="7" stroke-linejoin="round"/></g>'+body
 svg('01-films',H,'掉进别的宇宙，我会是谁？','九条横幅叠在一起，是九部短片里同一个戴眼镜的人：水墨、橡皮管动画、像素、剪纸、霓虹、构成主义、包豪斯、浮世绘、立体主义。星星掉进哪一条，那一条就张开，星星也换成那一条的画法。',css,body,defs)
 print('T',T,'H',H)

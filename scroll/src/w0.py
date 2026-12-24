@@ -2,7 +2,7 @@
 from lib import *
 WD=1600
 import random; random.seed(7)
-T=9; H=830; G=590; GY=118; X1,X2=420,1004
+T=12.83; H=830; G=590; GY=118; X1,X2=420,1004
 bg='#111a44'; cream='#f6ecd4'; gold='#ffc53d'
 A=contours('serif','尚')
 def rest(x,skip=()): return ''.join(cd(c,x,GY,G) for i,c in enumerate(A) if i not in skip)
@@ -43,9 +43,9 @@ for i in range(36):
     r=70+i*41+random.uniform(-8,8); c=2*3.14159*r; k=random.randint(2,4); ds=[]
     for _ in range(k): a=random.uniform(.04,.16)*c; ds+=[a,max(20,c/k-a)]
     arcs+=f'<circle r="{r:.0f}" stroke-dasharray="{" ".join(n(v) for v in ds)}" stroke-dashoffset="{random.uniform(0,c):.0f}" opacity="{random.uniform(.12,.42):.2f}"/>'
-css=kf('d',T,D)+kf('do',T,dotop)+kf('s',T,star)+kf('tl',T,tl)+kf('ho',T,[(0,'opacity:0'),(2.7,'opacity:0'),(3.1,'opacity:1'),(8.1,'opacity:1'),(8.5,'opacity:0')])\
-+kf('nb',T,[(0,tr(0,0)),(8.1,tr(-10,-430,0,.2)+';opacity:0','ease-in'),(8.16,tr(-10,-430,0,1)+';opacity:1',FALL),(8.55,tr(0,0,0,1)+';opacity:1'),(T,tr(0,0,0,1)+';opacity:1')])\
-+kf('k',T,[(0,tr(0,0)),(8.54,tr(0,0),'ease-out'),(8.62,tr(0,12),'ease-out'),(8.74,tr(0,-6),'ease-in-out'),(8.86,tr(0,0)),(T,tr(0,0))])\
+css=kf('d',T,D)+kf('do',T,dotop)+kf('s',T,star)+kf('tl',T,tl)+kf('ho',T,[(0,'opacity:0'),(2.7,'opacity:0'),(3.1,'opacity:1'),(T-0.90,'opacity:1'),(8.5,'opacity:0')])\
++kf('nb',T,[(0,tr(0,0)),(T-0.90,tr(-10,-430,0,.2)+';opacity:0','ease-in'),(T-0.84,tr(-10,-430,0,1)+';opacity:1',FALL),(T-0.45,tr(0,0,0,1)+';opacity:1'),(T,tr(0,0,0,1)+';opacity:1')])\
++kf('k',T,[(0,tr(0,0)),(T-0.46,tr(0,0),'ease-out'),(T-0.38,tr(0,12),'ease-out'),(T-0.26,tr(0,-6),'ease-in-out'),(T-0.14,tr(0,0)),(T,tr(0,0))])\
 +'@keyframes sp{to{transform:rotate(-360deg)}}.sp{animation:sp 420s linear infinite}@keyframes tw{0%,100%{opacity:.9}50%{opacity:.25}}@keyframes ar{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}'\
 +f'.tw{{fill:{cream};animation:tw 4s infinite ease-in-out}}.a{{animation-duration:{T}s;animation-iteration-count:infinite;animation-fill-mode:both}}'\
 +'@media (prefers-reduced-motion:reduce){*{animation:none!important}.x{opacity:0}}'
@@ -58,6 +58,8 @@ body=f'''<rect width="1600" height="{H}" fill="{bg}"/><g transform="translate(26
 <g transform="translate({n(dx)} {n(dy)})"><g {A_('d')}><path {A_('do')} fill="{gold}" d="{dotd}"/></g><g class="a x" style="animation-name:nb"><path class="a" style="animation-name:nv" fill="{gold}" d="{dotd}"/></g></g>
 <g class="a x" style="animation-name:s"><path fill="{gold}" d="{star4(58,.2)}" stroke="{bg}" stroke-width="9" paint-order="stroke"/></g>
 <g fill="{cream}"><path d="{text('serif','名字掉了',52,520,86,2)}"/><path d="{text('serif','一个点。',52,622,86,2)}"/><path fill="{gold}" d="{text('serif','往下翻，看它掉去哪儿了。',54,768,44,1)}"/></g>'''
-css+=kf('nv',T,[(0,'opacity:0'),(8.1,'opacity:0','step-end'),(8.12,'opacity:1'),(T,'opacity:1')])
+css+=kf('nv',T,[(0,'opacity:0'),(T-0.90,'opacity:0','step-end'),(T-0.88,'opacity:1'),(T,'opacity:1')])
 svg('00-name-w',H,'尚尚，独立开发者','夜空里的两个大字“尚尚”。第二个字右上角的一点松动了，掉下来变成一颗星，从画面底边掉了出去。',css,body,W=WD)
 print('出口 x',xe,'用时',tout)
+
+open('tout_w.txt','w').write(str(tout))
