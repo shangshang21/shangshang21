@@ -8,6 +8,12 @@
 
 [看片，记得开声音](https://shangshang21.github.io/another-you/)　·　[每种画法是怎么来的](https://github.com/shangshang21/another-you#readme)
 
+<a href="https://shangshang21.github.io/another-you/tv/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/08-tv-w.webp"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/08-tv.webp" width="100%" alt="黑屋子里一台立着放的老电视，自己在换台：剪纸的鲸鱼、构成主义的工人、水墨剑客、霓虹骑手。换一个台，整间屋子跟着变色。"></picture></a>
+
+**不知道看哪部，就拧旋钮**　拧到哪个算哪个。没在看的频道也一直在往下演，换走再换回来，它已经演到后面了。片子是什么颜色，这间屋子就是什么颜色。
+
+[去换台](https://shangshang21.github.io/another-you/tv/)　·　[屋里的光怎么来的](https://github.com/shangshang21/another-you/tree/main/tv)
+
 <a href="https://shangshang21.github.io/that-dot/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/06-dot-w.webp"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/06-dot.webp" width="100%" alt="尚字少了右上一点。镜头从太阳表面一路退到 48.7 光年外，十一颗星慢慢排成这个字，太阳正好是缺的那一点。"></picture></a>
 
 **那一点是太阳**　从地球看，十一颗星连起来是一团乱线。退到 48.7 光年外回头望，它们排成一个「尚」，缺的那一点，是太阳。位置全部来自真实星表，一颗都没挪过。换成你的字，网页会当场再找一遍。
@@ -46,9 +52,9 @@
 
 <a href="https://shangshang21.github.io/moon-lake/play/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/05-lake-w.webp"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/05-lake.webp" width="100%" alt="像素小村的夜晚：两个人坐在湖边长椅上看月亮，小屋的窗亮着，炉火前她把头靠过来。"></picture></a>
 
-**月见湖**　走到长椅，坐下，水里的月亮会跟着你挪。画面全是真像素：人和草木由图像模型起稿，再用脚本还原到格子上；水面、月光、灯火都是实时算的，两首小曲由代码合成。种菜和钓鱼也有，不急。
+**月见湖**　走到长椅，坐下，水里的月亮会跟着你挪。画面全是真像素：人和草木由图像模型起稿，再用脚本还原到格子上；水面、月光、灯火都是实时算的，两首小曲由代码合成。它自己会下雪、化雪、下雨、积水，你不在的时候也照样过。种菜和钓鱼也有，不急。
 
-[在浏览器里走进去](https://shangshang21.github.io/moon-lake/play/)　·　[怎么画的](https://github.com/shangshang21/moon-lake#readme)
+[在浏览器里走进去](https://shangshang21.github.io/moon-lake/play/)　·　[看一场暴雨](https://shangshang21.github.io/moon-lake/play/?sky=storm)　·　[怎么画的](https://github.com/shangshang21/moon-lake#readme)
 
 <a href="https://shangshang21.github.io/moon-diorama/dist/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/04-village-w.svg"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/04-village.svg" width="100%" alt="两个人，提着一颗星回家。星星掉进灯笼，整座布艺小村亮了起来，两个布偶牵着手往家走，小狗跟在旁边。"></picture></a>
 
