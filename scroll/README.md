@@ -32,6 +32,10 @@
 
 `07-hole.webp` 和 `07-hole-w.webp` 录自[翻不回来](https://github.com/shangshang21/no-way-back)的真实画面。过线以后真实要走 28.4 秒，录的时候压到了 4 秒多。
 
+## 报馆那一格
+
+`09-press.webp` 和 `09-press-w.webp` 剪自[报馆](https://github.com/shangshang21/one-street)的真实画面，挑了六段接在一起，最后灭灯那段放快了 1.8 倍。
+
 ## 自己画一遍
 
 ```sh
