@@ -16,9 +16,15 @@
 
 <a href="https://shangshang21.github.io/one-street/newsroom/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/09-press-w.webp"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/09-press.webp" width="100%" alt="半夜开门的小报馆：满天荧光黄的热搜撞进网里，标题被斜着撕开，印刷机砸下来，一座城的窗亮起又熄灭。"></picture></a>
 
-**报馆**　满天的热搜，怎么变成一张能负责的报纸？往下滑，看它筛、查、吵、印，最后等你亲手拉一下杆。画面全是代码搭的，讲的是真项目 [Hotdesk](https://github.com/shangshang21/hotdesk)，数字一个没改。
+**报馆**　满天的热搜，怎么变成一张能负责的报纸？往下滑，看它筛、查、吵、印，最后等你亲手拉一下杆。画面全是代码搭的，讲的是真项目 [Hotdesk](https://github.com/shangshang21/hotdesk)，数字一个没改。它现在真的在上班：换一个选题，满屋子的纸条、标题和稿子都跟着换。
 
-[走进报馆，记得开声音](https://shangshang21.github.io/one-street/newsroom/)　·　[九站是怎么排的](https://github.com/shangshang21/one-street#readme)
+[走进报馆，记得开声音](https://shangshang21.github.io/one-street/newsroom/)　·　[看它怎么上班](https://github.com/shangshang21/hotdesk#readme)　·　[九站是怎么排的](https://github.com/shangshang21/one-street#readme)
+
+<a href="https://shangshang21.github.io/council-at-dawn/live.html?replay=1"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/10-council-w.webp"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/10-council.webp" width="100%" alt="凌晨三点的书桌上，三个小家伙在开会。小橙块抱着铅笔过四道关，勾，勾，第三道一个大红叉，画面整个反白。天亮了，本子上写着：没买。"></picture></a>
+
+**凌晨决议**　凌晨三点，三个小家伙在书桌上开会：买，还是不买？一个想买，一个不让，一个拿着笔。吵完还得过四道关，有一道没过，就是不买。纸会翻，字跟着笔尖出来，笔碰到纸才有沙沙声。
+
+[去看他们开会，记得开声音](https://shangshang21.github.io/council-at-dawn/live.html?replay=1)　·　[54 秒短片](https://shangshang21.github.io/council-at-dawn/)　·　[怎么做的](https://github.com/shangshang21/council-at-dawn#readme)
 
 <a href="https://shangshang21.github.io/that-dot/"><picture><source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/06-dot-w.webp"><img src="https://raw.githubusercontent.com/shangshang21/shangshang21/main/scroll/06-dot.webp" width="100%" alt="尚字少了右上一点。镜头从太阳表面一路退到 48.7 光年外，十一颗星慢慢排成这个字，太阳正好是缺的那一点。"></picture></a>
 
@@ -80,4 +86,4 @@
 | [Hotdesk](https://github.com/shangshang21/hotdesk) | 在本地整理素材、转写、配音、混音，也能让 AI 来操作 |
 | [Echo](https://github.com/shangshang21/shangshang21/blob/main/notes/echo.md) | 学习调度手记：网断了，同一条评分怎么才不会算两次 |
 
-<sub>短片、报馆、网页、太阳那一格、黑洞、月见湖、拼布月夜和这幅长卷与 Claude 一起做，尾流求解器、擂台和微光的复盘页与 OpenAI Codex 一起做。月见湖里人物和摆设的原稿是 GPT 画的，长卷里其余的图都是代码画的，<a href="https://github.com/shangshang21/shangshang21/tree/main/scroll/src">画法在这儿</a>。</sub>
+<sub>短片、报馆、网页、太阳那一格、黑洞、月见湖、拼布月夜和这幅长卷与 Claude 一起做，尾流求解器、擂台和微光的复盘页与 OpenAI Codex 一起做，凌晨决议由 GPT 和 Claude 接力完成。月见湖里人物和摆设的原稿是 GPT 画的，长卷里其余的图都是代码画的，<a href="https://github.com/shangshang21/shangshang21/tree/main/scroll/src">画法在这儿</a>。</sub>
